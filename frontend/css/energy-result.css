@@ -1,0 +1,181 @@
+/* energy-result.css — matches existing Solar Tracking System design */
+
+body {
+  background: linear-gradient(135deg, #f9f3c8 0%, #e8f5c8 35%, #c8ecd8 65%, #a8dde0 100%);
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.page-title {
+  background: linear-gradient(to bottom, #fefdf4, #f5f5e0);
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0c0;
+}
+.page-title h1 { font-size: 22px; font-weight: bold; color: #111; margin: 0; }
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 18px;
+  margin: 0 0 24px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.85);
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+}
+.navbar a { color: #444; text-decoration: none; padding: 10px 16px; border-radius: 10px; transition: background .2s; }
+.navbar a.active { background: #f5c400; color: #111; font-weight: 600; }
+
+.wrap { max-width: 820px; margin: 0 auto; padding: 24px 18px 40px; }
+
+/* ── Section title ── */
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 20px;
+  background: #f5c400;
+  border-radius: 4px;
+}
+
+/* ── Cards wrapper ── */
+.sim-box {
+  background: rgba(255,255,255,.94);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,.1);
+  margin-bottom: 24px;
+}
+.sim-box-title {
+  background: linear-gradient(135deg, #1a2a4a, #0d3460);
+  color: #fff;
+  padding: 16px 24px;
+  font-size: 17px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sim-status {
+  font-size: 12px;
+  background: rgba(255,255,255,.2);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.box-body { padding: 22px 24px; }
+
+/* ── Result grid ── */
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.result-card {
+  background: rgba(255,255,255,.95);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+  transition: transform .2s, box-shadow .2s;
+}
+.result-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.12); }
+.result-card h4 { font-size: 13px; font-weight: 600; color: #555; margin: 0 0 8px; }
+.result-card .value { font-size: 28px; font-weight: 800; color: #111; line-height: 1.1; }
+.result-card .note { font-size: 12px; color: #777; margin-top: 8px; }
+
+/* Highlighted card */
+.result-card.highlight { background: linear-gradient(135deg, #fffbe0, #fff8c0); border: 1.5px solid #f5c400; }
+.result-card.highlight .value { color: #b38600; }
+
+/* ── Appliance grid ── */
+.appliance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+}
+.appliance-card {
+  background: rgba(255,255,255,.95);
+  border-radius: 16px;
+  padding: 18px 14px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,.07);
+  transition: transform .2s, box-shadow .2s;
+}
+.appliance-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.11); }
+.appliance-card .icon { font-size: 32px; margin-bottom: 8px; }
+.appliance-card .count { font-size: 26px; font-weight: 800; color: #111; }
+.appliance-card .name { font-size: 13px; font-weight: 600; color: #333; margin-top: 4px; }
+.appliance-card .desc { font-size: 11px; color: #888; margin-top: 4px; line-height: 1.4; }
+
+/* ── Insight box ── */
+.insight-box {
+  background: linear-gradient(135deg, #e8f8e8, #d4f0d4);
+  border: 1.5px solid #a0d8a0;
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.insight-box .insight-icon { font-size: 28px; flex-shrink: 0; }
+.insight-box .insight-text { font-size: 14px; color: #1a4a1a; line-height: 1.7; }
+.insight-box .insight-text strong { display: block; font-size: 15px; margin-bottom: 4px; }
+
+/* ── Comparison bar ── */
+.comparison-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.comparison-label { font-size: 13px; font-weight: 600; color: #555; width: 130px; flex-shrink: 0; }
+.bar-track { flex: 1; height: 12px; background: #eee; border-radius: 10px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 10px; transition: width .8s ease; }
+.bar-fill.fixed { background: linear-gradient(90deg, #94a3b8, #64748b); }
+.bar-fill.ai    { background: linear-gradient(90deg, #f5c400, #ffd84d); }
+.comparison-val { font-size: 13px; font-weight: 700; color: #111; width: 80px; text-align: right; }
+
+/* ── Disclaimer ── */
+.disclaimer {
+  background: rgba(255,255,255,.7);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 12px;
+  color: #888;
+  text-align: center;
+  border: 1px solid #e0e0d0;
+}
+
+/* ── Back button ── */
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f5c400, #ffd84d);
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  color: #111;
+  transition: all .3s;
+  font-family: 'Poppins', sans-serif;
+}
+.btn-back:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.1); }
+
+@media (max-width: 600px) {
+  .result-grid { grid-template-columns: 1fr 1fr; }
+  .appliance-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 400px) {
+  .appliance-grid { grid-template-columns: 1fr 1fr; }
+}

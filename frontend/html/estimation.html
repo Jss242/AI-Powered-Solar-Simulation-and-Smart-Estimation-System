@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar Estimation</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#f9f3c8,#c8ecd8,#a8dde0);
+  min-height:100vh;
+  padding-bottom:40px;
+}
+
+/* ── NAVBAR ── */
+.navbar{
+  background:#fff;
+  border-radius:16px;
+  margin:20px auto;
+  max-width:960px;
+  padding:10px 20px;
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.08);
+  flex-wrap:wrap;
+  animation:slideDown 0.5s ease;
+}
+@keyframes slideDown{from{transform:translateY(-20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.navbar a{
+  text-decoration:none;
+  padding:9px 16px;
+  border-radius:10px;
+  font-weight:600;
+  font-size:13.5px;
+  color:#555;
+  transition:all 0.25s ease;
+  position:relative;
+  overflow:hidden;
+}
+.navbar a::after{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:0;height:3px;background:#f5c400;border-radius:3px;transition:width 0.3s;
+}
+.navbar a:hover{background:#fef9e0;color:#333;}
+.navbar a:hover::after{width:70%;}
+.navbar a.active{background:#f5c400;color:#000;box-shadow:0 4px 12px rgba(245,196,0,0.35);}
+.navbar a.active::after{display:none;}
+
+/* ── WRAP ── */
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 20px;}
+
+/* ── PAGE HEADER ── */
+.page-header{
+  text-align:center;
+  margin-bottom:28px;
+  animation:fadeUp 0.6s ease 0.1s both;
+}
+.page-header h1{font-size:2rem;font-weight:800;color:#1a1a1a;}
+.page-header p{color:#666;font-size:14px;margin-top:4px;}
+
+/* ── CARD ── */
+.card{
+  background:#fff;
+  padding:32px;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.07);
+  animation:fadeUp 0.6s ease 0.2s both;
+}
+@keyframes fadeUp{from{transform:translateY(24px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+
+/* ── FORM GRID ── */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field label{font-size:12.5px;font-weight:600;color:#444;letter-spacing:0.3px;}
+
+input,select{
+  width:100%;padding:13px 15px;
+  border-radius:10px;border:2px solid #e8e8e8;
+  font-family:'Poppins',sans-serif;font-size:14px;
+  background:#fafafa;color:#222;
+  transition:all 0.25s ease;outline:none;
+}
+.net-metering-positive{color:#1f7d20;font-weight:700;}
+.net-metering-negative{color:#c62828;font-weight:700;}
+.net-metering-neutral{color:#444;font-weight:700;}
+input:focus,select:focus{
+  border-color:#f5c400;background:#fff;
+  box-shadow:0 0 0 4px rgba(245,196,0,0.12);
+  transform:translateY(-1px);
+}
+input:hover,select:hover{border-color:#ccc;background:#fff;}
+
+/* ── TIP BOX ── */
+.tip-box{
+  background:linear-gradient(135deg,#fffbea,#fff8d6);
+  border:1px solid #f5c400;
+  border-radius:12px;
+  padding:14px 18px;
+  margin-top:20px;
+  font-size:13px;
+  color:#7a6000;
+  display:flex;gap:10px;align-items:flex-start;
+  animation:fadeUp 0.6s ease 0.35s both;
+}
+.tip-box span{font-size:18px;line-height:1;}
+
+/* ── BUTTON ── */
+.btn-estimate{
+  margin-top:24px;width:100%;padding:16px;
+  background:linear-gradient(135deg,#f5c400,#e6b800);
+  border:none;border-radius:12px;
+  font-weight:700;font-size:16px;
+  font-family:'Poppins',sans-serif;
+  cursor:pointer;color:#1a1a1a;
+  box-shadow:0 6px 20px rgba(245,196,0,0.35);
+  transition:all 0.25s ease;
+  position:relative;overflow:hidden;
+  animation:fadeUp 0.6s ease 0.4s both;
+}
+.btn-estimate::before{
+  content:'';position:absolute;top:50%;left:-60%;
+  width:40%;height:200%;background:rgba(255,255,255,0.25);
+  transform:translateY(-50%) skewX(-20deg);
+  transition:left 0.5s ease;
+}
+.btn-estimate:hover::before{left:130%;}
+.btn-estimate:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(245,196,0,0.45);}
+.btn-estimate:active{transform:translateY(0);}
+
+/* ── ERROR / INFO ── */
+.error{color:#4f4f4f;font-size:13px;margin-top:12px;font-weight:500;
+  background:rgba(255,255,255,0.9);border:1px solid rgba(79,79,79,0.15);
+  border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:8px;}
+
+/* ── INFO CARDS ROW ── */
+.info-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  margin-top:24px;animation:fadeUp 0.6s ease 0.5s both;
+}
+.info-card{
+  background:linear-gradient(135deg,#f0faf4,#e8f7f0);
+  border-radius:14px;padding:16px;text-align:center;
+  border:1px solid #c8ecd8;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.info-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,0.08);}
+.info-card .ic-icon{font-size:26px;margin-bottom:6px;}
+.info-card .ic-val{font-size:20px;font-weight:700;color:#2d7a4f;}
+.info-card .ic-label{font-size:11px;color:#666;margin-top:2px;}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="dashboard.html" data-i18n="nav.home">🏠 Home</a>
+  <a href="simulation.html" data-i18n="nav.simulation">🏔️ Simulation</a>
+  <a href="estimation.html" class="active" data-i18n="nav.estimation">💰 Estimation</a>
+  <a href="reports.html" data-i18n="nav.reports">📋 Reports</a>
+  <a href="energy.html" data-i18n="nav.energy">⚡ Energy</a>
+  <a href="settings.html" data-i18n="nav.settings">⚙️ Settings</a>
+</nav>
+
+<div class="wrap">
+
+  <div class="page-header">
+    <h1>⚡ Solar Estimation</h1>
+    <p>Enter your details to get a complete solar system analysis & cost report</p>
+  </div>
+
+  <div class="card">
+    <div class="grid">
+      <div class="field">
+        <label>🏗️ Area Type</label>
+        <select id="areaType">
+          <option value="">Select Type</option>
+          <option value="home">Home Rooftop</option>
+          <option value="land">Open Land</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>📐 Area Size</label>
+        <input type="number" id="areaVal" placeholder="e.g. 100 sqft or 0.5 acre">
+      </div>
+      <div class="field">
+        <label>📏 Unit</label>
+        <select id="unit">
+          <option value="">Select Unit</option>
+          <option value="sqft">Square Feet (sqft)</option>
+          <option value="acre">Acre</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>💡 Monthly Electricity Bill (₹)</label>
+        <input type="number" id="bill" placeholder="e.g. 3000">
+      </div>
+      <div class="field">
+        <label>🔋 Panel Wattage</label>
+        <select id="panelW">
+          <option value="">Select Panel Watt</option>
+          <option value="350">350W – Standard</option>
+          <option value="400">400W – Efficient</option>
+          <option value="450">450W – High Output</option>
+          <option value="500">500W – Premium</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>� Energy Generated This Month (kWh)</label>
+        <input type="number" id="genThisMonth" placeholder="Optional: enter actual generation" min="0">
+      </div>
+      <div class="field">
+        <label>📉 Energy Generated Last Month (kWh)</label>
+        <input type="number" id="genLastMonth" placeholder="Optional: enter last month generation" min="0">
+      </div>
+      <div class="field">
+        <label>�📍 Location (India)</label>
+        <select id="location">
+          <option value="5.5">South India (High Irradiance) – 5.5 kWh/m²/day</option>
+          <option value="5.0">Central India – 5.0 kWh/m²/day</option>
+          <option value="4.5">North India – 4.5 kWh/m²/day</option>
+          <option value="4.0">Northeast / Coastal – 4.0 kWh/m²/day</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <span>💡</span>
+      <div><strong>Pro Tip:</strong> A 1 kW solar system typically covers around 100 sqft of rooftop. Larger inputs are allowed; the app will still calculate estimates and show guidance if your site is above typical residential scale.</div>
+    </div>
+
+    <div class="error" id="errorMsg" style="display:none;"></div>
+
+    <div class="tip-box" id="suggestionBox" style="display:none;font-weight:700;font-style:italic;">
+      <span>💬</span>
+      <div id="suggestionMsg"></div>
+    </div>
+
+    <button type="button" class="btn-estimate" onclick="calculateEstimation()">⚡ Estimate & Analyze My Solar System</button>
+    <button type="button" id="viewReportBtn" class="btn-estimate" style="display:none;margin-top:18px;background:#4caf50;color:#fff;" onclick="goToResultPage()">📄 View Full Report</button>
+
+    <div id="estimateReadyMsg" style="display:none;margin-top:24px;padding:18px;background:linear-gradient(135deg,#e9f7ed,#f0fff4);border:1px solid #b6e3b0;border-radius:14px;color:#214e23;font-weight:700;">
+      ✅ Estimation complete — your solar output and savings are shown below.
+    </div>
+
+    <div id="estimationResults" style="display:none;margin-top:24px;">
+      <div class="card">
+        <h3>Estimation Summary</h3>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;">
+          <div class="info-card" style="padding:18px;">
+            <div class="ic-label">Final System Size</div>
+            <div class="ic-val" id="summaryFinalKW">-- kW</div>
+          </div>
+          <div class="info-card" style="padding:18px;">
+            <div class="ic-label">Estimated Monthly Output</div>
+            <div class="ic-val" id="summaryMonthly">-- kWh</div>
+          </div>
+          <div class="info-card" style="padding:18px;">
+            <div class="ic-label">Estimated Annual Output</div>
+            <div class="ic-val" id="summaryAnnual">-- kWh</div>
+          </div>
+          <div class="info-card" style="padding:18px;">
+            <div class="ic-label">Estimated Final Cost</div>
+            <div class="ic-val" id="summaryFinalCost">₹--</div>
+          </div>
+          <div class="info-card" style="padding:18px;">
+            <div class="ic-label">Energy This Month</div>
+            <div class="ic-val" id="summaryThisMonth">-- kWh</div>
+          </div>
+          <div class="info-card" style="padding:18px;">
+            <div class="ic-label">Energy Last Month</div>
+            <div class="ic-val" id="summaryLastMonth">-- kWh</div>
+          </div>
+          <div class="info-card" style="padding:18px;">
+            <div class="ic-label">Net Metering Impact</div>
+            <div class="ic-val" id="summaryNetMetering">--</div>
+          </div>
+          <div class="info-card" style="padding:18px;">
+            <div class="ic-label">Estimated Payback</div>
+            <div class="ic-val" id="summaryPayback">-- yrs</div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;padding:16px;background:#f5f8f5;border:1px solid #d6e6d7;border-radius:14px;color:#25422a;">
+          <strong>Smart input suggestion:</strong>
+          <p id="summarySuggestion" style="margin:10px 0 0;font-size:14px;line-height:1.6;color:#2f4f28;">Complete all inputs and hit Estimate to see tailored system sizing and savings suggestions.</p>
+          <p style="margin:12px 0 0;font-size:13px;line-height:1.5;color:#3f5c43;">Note: Surplus solar power can be stored in batteries, used for EV charging, or exported to the grid. In India, export compensation under net-metering or feed-in arrangements is typically around ₹2-4 per kWh, but exact rates depend on your DISCOM and state policy.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-card">
+        <div class="ic-icon">☀️</div>
+        <div class="ic-val">6.5 hrs</div>
+        <div class="ic-label">Avg Peak Sun Hours/Day</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">📉</div>
+        <div class="ic-val">30%</div>
+        <div class="ic-label">Govt Subsidy Available</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🌱</div>
+        <div class="ic-val">25 yrs</div>
+        <div class="ic-label">Panel Lifespan</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/estimation.js"></script>
+<script src="../js/settings.js"></script>
+<script src="/js/solar-chatbot.js"></script>
+</body>
+</html>

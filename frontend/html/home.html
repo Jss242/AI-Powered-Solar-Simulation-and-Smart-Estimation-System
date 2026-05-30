@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AI Solar Tracking System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Arial,sans-serif;background:#fff;color:#111;}
+
+/* HERO */
+.hero{text-align:center;padding:80px 40px 50px;}
+.hero h1{font-size:50px;font-weight:bold;color:#111;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;}
+.hero p.tagline{font-size:18px;color:#555;margin:18px 0 30px;}
+.btn-learn{background:#f5c400;color:#111;border:none;padding:14px 36px;border-radius:8px;font-size:16px;font-weight:bold;font-family:Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s;}
+.btn-learn:hover{background:#e6b800;}
+
+/* ABOUT */
+.about{padding:40px 60px 50px;text-align:center;background:#fff;}
+.about h2{font-size:22px;font-weight:bold;color:#111;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.about p{font-size:16px;color:#333;line-height:1.8;max-width:700px;margin:0 auto 18px;}
+
+/* HOW IT WORKS */
+.how{background:#f9f9f9;padding:40px 60px;}
+.how h2{text-align:center;font-size:20px;font-weight:bold;color:#111;margin-bottom:28px;}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;max-width:900px;margin:0 auto;}
+.step{background:#fff;border-radius:12px;padding:22px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.07);}
+.step .num{width:40px;height:40px;background:#f5c400;border-radius:50%;font-size:18px;font-weight:bold;color:#111;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
+.step h4{font-size:15px;font-weight:bold;color:#111;margin-bottom:6px;}
+.step p{font-size:13px;color:#666;line-height:1.55;}
+
+/* FEATURES */
+.features{padding:40px 60px;}
+.features h2{text-align:center;font-size:20px;font-weight:bold;color:#111;margin-bottom:28px;}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;max-width:900px;margin:0 auto;}
+.feat{background:#fff;border-radius:12px;padding:22px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06);border:1px solid #f0f0f0;}
+.feat .icon{font-size:30px;margin-bottom:10px;}
+.feat h4{font-size:15px;font-weight:bold;color:#111;margin-bottom:6px;}
+.feat p{font-size:13px;color:#666;line-height:1.55;}
+
+/* CTA SECTION */
+.cta{background:#111;color:#fff;text-align:center;padding:50px 40px;}
+.cta h2{font-size:24px;font-weight:bold;margin-bottom:10px;}
+.cta p{font-size:15px;color:#ccc;margin-bottom:28px;}
+.btn-go{background:#f5c400;color:#111;border:none;padding:16px 52px;border-radius:10px;font-size:18px;font-weight:bold;font-family:Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s,transform .1s;}
+.btn-go:hover{background:#e6b800;transform:translateY(-2px);}
+
+.navbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px 24px;background:rgba(255,255,255,0.95);border-radius:14px;box-shadow:0 10px 25px rgba(0,0,0,0.08);margin:20px auto;max-width:1080px;}
+.navbar a{color:#111;text-decoration:none;padding:11px 18px;border-radius:10px;font-weight:600;transition:background .2s,color .2s;}
+.navbar a:hover{background:#f5c400;color:#111;}
+.navbar a.active{background:#f5c400;color:#111;}
+
+/* LOADER */
+.loader{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.85);
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  color:#fff;
+  font-size:16px;
+}
+
+.spinner{
+  width:50px;
+  height:50px;
+  border:5px solid #444;
+  border-top:5px solid #f5c400;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+  margin-bottom:12px;
+}
+
+@keyframes spin{
+  100%{transform:rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <h1>🌟 AI Solar Tracking System</h1>
+  <p class="tagline">Smart technology to maximize solar energy efficiency</p>
+  <a href="/html/learn.html" class="btn-learn">Learn More</a>
+</section>
+
+<section class="about">
+  <h2>🌐 About the System</h2>
+  <p>The AI Solar Tracking System is an advanced solution that improves the efficiency of solar panels by automatically adjusting their position based on the movement of the sun. Unlike traditional fixed panels, this system continuously tracks sunlight to ensure maximum energy generation.</p>
+  <p>By combining automation and intelligent algorithms, the system reduces energy loss and increases overall performance, making it ideal for modern renewable energy solutions.</p>
+</section>
+
+<section class="how">
+  <h2>How It Works</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <h4>Login / Signup</h4>
+      <p>Create your account and securely log in to access your personal solar dashboard.</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <h4>Run Simulation</h4>
+      <p>Enter panel parameters and watch the animated AI vs Fixed panel comparison live.</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <h4>Estimate Cost</h4>
+      <p>Get real-world installation cost with government subsidy for home or open land.</p>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <h4>Download Report</h4>
+      <p>Save and download your results as PDF reports from the Reports section.</p>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>Key Features</h2>
+  <div class="feat-grid">
+    <div class="feat">
+      <div class="icon">🔬</div>
+      <h4>AI vs Fixed Simulation</h4>
+      <p>Visual animated comparison of AI tracking vs fixed solar panels with real calculations.</p>
+    </div>
+    <div class="feat">
+      <div class="icon">💰</div>
+      <h4>Cost Estimation</h4>
+      <p>Accurate installation cost with subsidy, panel count and capacity for any area size.</p>
+    </div>
+    <div class="feat">
+      <div class="icon">📊</div>
+      <h4>Reports & History</h4>
+      <p>Full simulation and estimation history stored locally. Download as PDF anytime.</p>
+    </div>
+    <div class="feat">
+      <div class="icon">⚡</div>
+      <h4>Energy Conversion</h4>
+      <p>Calculate energy output with Fixed vs AI comparison and visual charts.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ready to Start?</h2>
+  <p>Access your solar dashboard and begin your simulation journey</p>
+  <a href="/html/dashboard.html" class="btn-go">🚀 Let's Go</a>
+</section>
+
+<!-- LOADER -->
+<div id="loader" class="loader">
+  <div class="spinner"></div>
+  <p>Loading...</p>
+</div>
+
+<script>
+// Auth guard
+(function(){
+  const u = localStorage.getItem('solar_current_user');
+  if(!u) { window.location.href = 'login.html'; }
+})();
+
+// Loader function
+function goWithLoader(url){
+  const loader = document.getElementById("loader");
+  loader.style.display = "flex";
+
+  setTimeout(()=>{
+    window.location.href = url;
+  },1000);
+}
+
+// Attach loader
+document.querySelector(".btn-learn").addEventListener("click", function(e){
+  e.preventDefault();
+  goWithLoader("/html/learn.html");
+});
+
+document.querySelector(".btn-go").addEventListener("click", function(e){
+  e.preventDefault();
+  goWithLoader("/html/dashboard.html");
+});
+window.addEventListener("pageshow", function () {
+  const loader = document.getElementById("loader");
+  if (loader) {
+    loader.style.display = "none";
+  }
+});
+</script>
+<script src="../js/settings.js"></script>
+
+</body>
+</html>

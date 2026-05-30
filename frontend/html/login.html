@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Login – AI Solar Tracking System</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- ✅ Correct CSS Path -->
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+
+    body{
+      min-height:100vh;
+      font-family:Poppins,sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#111;
+    }
+
+    .bg{
+      position:fixed;
+      inset:0;
+      background-image:url('../assets/images/bg-login.avif');
+      background-size:cover;
+      background-position:center;
+      z-index:0;
+    }
+
+    .bg::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,.42);
+    }
+
+    .card{
+      position:relative;
+      z-index:1;
+      width:480px;
+      max-width:95vw;
+      background:rgba(55,50,40,.85);
+      backdrop-filter:blur(16px);
+      border-radius:14px;
+      padding:38px 40px 32px;
+      box-shadow:0 8px 36px rgba(0,0,0,.55);
+    }
+
+    .title{
+      text-align:center;
+      font-size:26px;
+      font-weight:bold;
+      color:#fff;
+      margin-bottom:26px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+    }
+
+    .field{
+      position:relative;
+      margin-bottom:14px;
+    }
+
+    .field input{
+      width:100%;
+      padding:13px 16px;
+      padding-right:44px;
+      background:#f5f5f0;
+      border:1.5px solid transparent;
+      border-radius:8px;
+      font-size:15px;
+      font-family:Poppins,sans-serif;
+      color:#222;
+      outline:none;
+      transition:border-color .2s;
+    }
+
+    .field input:focus{
+      border-color:#f5c400;
+    }
+
+    .field input::placeholder{
+      color:#aaa;
+    }
+
+    .eye{
+      position:absolute;
+      right:13px;
+      top:50%;
+      transform:translateY(-50%);
+      background:none;
+      border:none;
+      font-size:18px;
+      cursor:pointer;
+      color:#666;
+    }
+
+    .btn-main{
+      width:100%;
+      padding:14px;
+      background:#111;
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      font-size:16px;
+      font-weight:bold;
+      font-family:Poppins,sans-serif;
+      cursor:pointer;
+      margin-bottom:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      transition:background .2s;
+    }
+
+    .btn-main:hover{
+      background:#333;
+    }
+
+    .btn-social{
+      width:100%;
+      padding:12px;
+      background:#111;
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      font-size:14px;
+      font-family:Poppins,sans-serif;
+      cursor:pointer;
+      margin-bottom:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      transition:background .2s;
+    }
+
+    .btn-social:hover{
+      background:#2a2a2a;
+    }
+
+    .links{
+      text-align:center;
+      margin-top:8px;
+    }
+
+    .links a{
+      color:#ccc;
+      text-decoration:none;
+      font-size:14px;
+      display:block;
+      margin-bottom:6px;
+      transition:color .2s;
+    }
+
+    .links a:hover,
+    .links a span{
+      color:#f5c400;
+    }
+
+    .links a span{
+      font-weight:bold;
+    }
+
+    .msg{
+      padding:10px 14px;
+      border-radius:8px;
+      font-size:13px;
+      margin-bottom:12px;
+      display:none;
+      text-align:center;
+    }
+
+    .msg.ok{
+      background:rgba(212,237,218,.92);
+      color:#155724;
+    }
+
+    .msg.err{
+      background:rgba(248,215,218,.92);
+      color:#721c24;
+    }
+
+    .spin{
+      display:inline-block;
+      width:14px;
+      height:14px;
+      border:2px solid rgba(255,255,255,.4);
+      border-top-color:#fff;
+      border-radius:50%;
+      animation:sp .7s linear infinite;
+    }
+
+    @keyframes sp{
+      to{transform:rotate(360deg);}
+    }
+
+    .sun{
+      position:absolute;
+      bottom:14px;
+      right:16px;
+      font-size:22px;
+      opacity:.7;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="card">
+  <div class="title">☀️ Login</div>
+
+  <div class="msg" id="msg"></div>
+
+  <div class="field">
+  
+  <input type="email" id="email" placeholder="Email"/>
+</div>
+
+<div class="field">
+  
+  <input type="password" id="password" placeholder="Password"/>
+  <button class="eye" onclick="togglePw()">👁</button>
+</div>
+
+  <button class="btn-main" id="loginBtn" onclick="doLogin()">
+    <span id="btnTxt">Login</span>
+  </button>
+
+  <!-- ✅ FIXED SOCIAL BUTTONS -->
+  <button class="btn-social" onclick="googleLogin()">
+    <img src="https://www.google.com/favicon.ico" width="16" alt="">
+    Continue with Google
+  </button>
+
+  <button class="btn-social" onclick="facebookLogin()">
+    <span style="color:#4267B2;font-size:18px;font-weight:bold">f</span>
+    Continue with Facebook
+  </button>
+
+  <div class="links">
+    <a href="/html/forgot.html">Forgot Password?</a>
+    <a href="/html/signup.html">New user? <span>Signup</span></a>
+  </div>
+
+  <span class="sun">🌟</span>
+</div>
+
+<!-- ✅ CORRECT JS PATH -->
+<script src="../js/login.js"></script>
+<script src="../js/settings.js"></script>
+
+</body>
+</html>

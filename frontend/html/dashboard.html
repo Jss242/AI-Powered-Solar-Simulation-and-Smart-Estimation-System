@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dashboard – AI Solar Tracking System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/style.css"/>
+
+<style>
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#d0f0f8,#b8e0f0);
+  margin:0;
+}
+
+.container-main{
+  max-width:1200px;
+  margin:auto;
+}
+
+/* HEADER */
+.dash-header{
+  backdrop-filter:blur(12px);
+  background:rgba(255,255,255,0.6);
+  padding:18px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-radius:12px;
+  margin:20px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+.dash-header h2{ margin:0; font-size:22px; }
+.dash-header p{ font-size:13px; color:#555; }
+.btn-yellow{
+  background:#f5c400; border:none;
+  padding:10px 20px; border-radius:8px;
+  font-weight:bold; cursor:pointer;
+}
+
+/* NAVBAR */
+.navbar{ display:flex; gap:15px; margin:0 20px 20px; flex-wrap:wrap; }
+.navbar a{
+  text-decoration:none; padding:8px 14px;
+  border-radius:8px; color:#333; font-size:14px;
+}
+.navbar a.active{ background:#f5c400; font-weight:bold; }
+
+/* STATS */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:18px; margin:20px;
+}
+.stat{
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(10px);
+  padding:20px; border-radius:16px;
+  text-align:center;
+  box-shadow:0 8px 25px rgba(0,0,0,0.08);
+  transition:.3s;
+}
+.stat:hover{ transform:translateY(-6px); }
+.s-icon{font-size:26px;}
+.s-lbl{font-size:12px;color:#555;}
+.s-val{font-size:20px;font-weight:bold;}
+
+/* INFO SECTION */
+.info-section{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px; margin:20px;
+}
+.info-card{
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(10px);
+  padding:18px; border-radius:16px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.08);
+  transition:.3s;
+}
+.info-card:hover{ transform:translateY(-6px); }
+.info-card h3{margin-bottom:10px;}
+.info-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.green{color:green;font-weight:bold;}
+.info-card ul{ padding-left:18px; font-size:13px; }
+
+/* ══════════════════════════════════════
+   SUBSIDY SECTION
+══════════════════════════════════════ */
+
+/* Pulsing attention bar above banner */
+.subsidy-attention {
+  margin: 0 20px 0;
+  background: linear-gradient(90deg, #FF671F, #f0a500, #046A38, #f0a500, #FF671F);
+  background-size: 300% 100%;
+  animation: flagSlide 4s linear infinite;
+  border-radius: 8px 8px 0 0;
+  padding: 7px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+@keyframes flagSlide {
+  0%{background-position:0% 50%}
+  100%{background-position:300% 50%}
+}
+.sa-left {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700;
+  color: #fff; letter-spacing: 0.5px;
+}
+.sa-dot {
+  width: 8px; height: 8px; background: #fff;
+  border-radius: 50%; animation: blink 1.2s infinite;
+}
+@keyframes blink {
+  0%,100%{opacity:1} 50%{opacity:0.2}
+}
+.sa-right {
+  font-size: 11px; color: rgba(255,255,255,0.9);
+  font-weight: 500; letter-spacing: 0.3px;
+}
+
+/* Main Banner */
+.subsidy-banner {
+  background: linear-gradient(135deg, #0a2240 0%, #0e2f58 55%, #1a3a6e 100%);
+  margin: 0 20px;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border: 1px solid #1e3f72;
+  border-top: none;
+  box-shadow: 0 6px 24px rgba(10,34,64,0.2);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.subsidy-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(10,34,64,0.28);
+}
+.subsidy-banner::after {
+  content: '🏛️';
+  position: absolute;
+  right: 180px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 90px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+/* Banner left */
+.sban-left {
+  display: flex; align-items: center;
+  gap: 16px; flex: 1;
+}
+.sban-emblem {
+  width: 56px; height: 56px;
+  background: radial-gradient(circle, #fff3d0, #f0c030);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; flex-shrink: 0;
+  border: 2px solid #f0a500;
+  box-shadow: 0 0 0 4px rgba(240,165,0,0.15);
+}
+.sban-ministry {
+  font-size: 10px; font-weight: 600;
+  color: #7aacce; letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 3px;
+}
+.sban-title {
+  font-size: 15px; font-weight: 700;
+  color: #ffffff; line-height: 1.3; margin-bottom: 4px;
+}
+.sban-sub {
+  font-size: 12px; color: #9ab8d8; line-height: 1.5;
+}
+.sban-sub strong { color: #f5c400; }
+
+/* Banner right */
+.sban-right {
+  display: flex; flex-direction: column;
+  align-items: flex-end; gap: 12px; flex-shrink: 0;
+}
+.sban-stats {
+  display: flex; gap: 16px;
+}
+.sban-stat {
+  text-align: center;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 8px 14px;
+}
+.sban-stat .sv {
+  font-size: 18px; font-weight: 700;
+  color: #f5c400; line-height: 1;
+}
+.sban-stat .sl {
+  font-size: 10px; color: #8ab0d8;
+  margin-top: 3px; white-space: nowrap;
+}
+.sban-btn {
+  background: linear-gradient(135deg, #f0a500, #ff6b35);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 13px; font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.15s, transform 0.15s;
+  box-shadow: 0 3px 12px rgba(240,165,0,0.3);
+}
+.sban-btn:hover { opacity: 0.9; transform: scale(1.03); }
+
+/* Bottom strip */
+.subsidy-strip {
+  margin: 0 20px 22px;
+  background: rgba(10,34,64,0.88);
+  border: 1px solid #1e3f72;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  padding: 10px 20px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.strip-item {
+  display: flex; align-items: center;
+  gap: 7px; font-size: 12px;
+}
+.strip-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+}
+.strip-dot.g { background: #22c55e; }
+.strip-dot.o { background: #f0a500; }
+.strip-dot.r { background: #ef4444; }
+.strip-label { color: #8ab8d8; }
+.strip-value { color: #fff; font-weight: 600; }
+
+/* QUICK ACTIONS */
+.quick{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:16px; margin:0 20px 40px;
+}
+.quick a{
+  background:#f5c400; padding:14px;
+  border-radius:12px; text-align:center;
+  text-decoration:none; color:#111;
+  font-weight:bold; transition:.25s;
+}
+.quick a:hover{ transform:translateY(-4px); }
+.quick a.secondary{ background:#fff; border:1px solid #ddd; }
+
+@media(max-width:700px){
+  .subsidy-banner{ flex-direction:column; align-items:flex-start; }
+  .sban-right{ align-items:flex-start; width:100%; }
+  .sban-stats{ justify-content:flex-start; }
+  .subsidy-strip{ gap:12px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container-main">
+
+<!-- HEADER -->
+<div class="dash-header">
+  <div>
+    <h2>🌟 Welcome, <span id="userName">User</span></h2>
+    <p>Monitor and control your solar tracking system efficiently</p>
+  </div>
+  <button class="btn-yellow" onclick="doLogout()">Logout</button>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="dashboard.html" data-i18n="nav.home">🏠 Home</a>
+  <a href="simulation.html" data-i18n="nav.simulation">🔬 Simulation</a>
+  <a href="estimation.html" data-i18n="nav.estimation">💰 Estimation</a>
+  <a href="subsidy.html" data-i18n="nav.subsidy">🏛️ Subsidy</a>
+  <a href="reports.html" data-i18n="nav.reports">📄 Reports</a>
+  <a href="energy.html" data-i18n="nav.energy">⚡ Energy</a>
+  <a href="settings.html" data-i18n="nav.settings">⚙️ Settings</a>
+</nav>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="s-icon">☀️</div><div class="s-lbl">Peak Hours</div><div class="s-val">6.5 hrs</div></div>
+  <div class="stat"><div class="s-icon">🤖</div><div class="s-lbl">AI Advantage</div><div class="s-val">~20%</div></div>
+  <div class="stat"><div class="s-icon">📊</div><div class="s-lbl">Simulations</div><div class="s-val" id="simCount">0</div></div>
+  <div class="stat"><div class="s-icon">💰</div><div class="s-lbl">Estimations</div><div class="s-val" id="estCount">0</div></div>
+</div>
+
+<!-- INFO SECTION -->
+<div class="info-section">
+  <div class="info-card">
+    <h3>🔧 System Overview</h3>
+    <div class="info-grid">
+      <div>Status<br><span class="green">Active</span></div>
+      <div>Tracking<br><strong>AI Enabled</strong></div>
+      <div>Efficiency<br><strong>~20%</strong></div>
+      <div>Mode<br><strong>Auto</strong></div>
+    </div>
+  </div>
+  <div class="info-card">
+    <h3>💡 Insights</h3>
+    <ul>
+      <li>AI panels produce 20% more energy</li>
+      <li>Peak time: 11 AM – 3 PM</li>
+    </ul>
+  </div>
+  <div class="info-card">
+    <h3>💡 Tip</h3>
+    <p>Clean panels regularly to improve efficiency.</p>
+    <hr>
+    <h3>📊 Activity</h3>
+    <p>Last Simulation: Today</p>
+    <p>Last Estimation: Today</p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SUBSIDY SECTION
+════════════════════════════════════════ -->
+
+<!-- Animated attention bar (Indian flag gradient) -->
+<div class="subsidy-attention">
+  <div class="sa-left">
+    <div class="sa-dot"></div>
+    🇮🇳 &nbsp;GOVERNMENT OF INDIA — ACTIVE SUBSIDY SCHEME
+  </div>
+  <div class="sa-right">Ministry of New &amp; Renewable Energy (MNRE) · PM Surya Ghar Yojana</div>
+</div>
+
+<!-- Main Banner -->
+<div class="subsidy-banner" onclick="window.location.href='subsidy.html'">
+  <div class="sban-left">
+    <div class="sban-emblem">☀️</div>
+    <div>
+      <div class="sban-ministry">Central Financial Assistance · Govt. of India</div>
+      <div class="sban-title">PM Surya Ghar: Muft Bijli Yojana</div>
+      <div class="sban-sub">
+        Get up to <strong>₹78,000 (40% subsidy)</strong> on your rooftop solar system.
+        Scheme is live &amp; applications are open — 1 crore households targeted.
+      </div>
+    </div>
+  </div>
+  <div class="sban-right">
+    <div class="sban-stats">
+      <div class="sban-stat">
+        <div class="sv">40%</div>
+        <div class="sl">Up to 3 kW</div>
+      </div>
+      <div class="sban-stat">
+        <div class="sv">20%</div>
+        <div class="sl">3–10 kW</div>
+      </div>
+      <div class="sban-stat">
+        <div class="sv">₹78K</div>
+        <div class="sl">Max Benefit</div>
+      </div>
+    </div>
+    <a href="subsidy.html" class="sban-btn" onclick="event.stopPropagation()">
+      📄 View Full Subsidy Details →
+    </a>
+  </div>
+</div>
+
+<!-- Quick facts strip -->
+<div class="subsidy-strip">
+  <div class="strip-item">
+    <div class="strip-dot g"></div>
+    <span class="strip-label">Residential ≤3kW:</span>
+    <span class="strip-value">40% subsidy — max ₹78,000</span>
+  </div>
+  <div class="strip-item">
+    <div class="strip-dot o"></div>
+    <span class="strip-label">Residential 3–10kW:</span>
+    <span class="strip-value">20% subsidy — max ₹78,000</span>
+  </div>
+  <div class="strip-item">
+    <div class="strip-dot r"></div>
+    <span class="strip-label">Above 10kW:</span>
+    <span class="strip-value">No central subsidy applicable</span>
+  </div>
+  <div class="strip-item" style="margin-left:auto;">
+    <span class="strip-label">Direct bank transfer · </span>
+    <span class="strip-value">Apply at pmsuryaghar.gov.in</span>
+  </div>
+</div>
+
+<!-- QUICK ACTIONS -->
+<div class="quick">
+  <a href="simulation.html">Run Simulation</a>
+  <a href="estimation.html">Estimate Cost</a>
+  <a href="reports.html" class="secondary">Reports</a>
+  <a href="energy.html" class="secondary">Energy</a>
+</div>
+
+</div><!-- /container-main -->
+
+<script>
+(async function(){
+  const u = localStorage.getItem('solar_current_user');
+  if(!u){window.location.href='login.html';return;}
+
+  const user = JSON.parse(u);
+  document.getElementById('userName').textContent = user.first_name || "User";
+
+  try{
+    const simRes = await fetch('/api/get-simulations',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ email: user.email })
+    });
+    const simData = await simRes.json();
+    if(simData.success) document.getElementById('simCount').textContent = simData.count;
+
+    const estRes = await fetch('/api/get-estimations',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ email: user.email })
+    });
+    const estData = await estRes.json();
+    if(estData.success) document.getElementById('estCount').textContent = estData.count;
+
+  }catch(err){
+    console.error("Dashboard load error:", err);
+  }
+})();
+
+function doLogout(){
+  localStorage.removeItem('solar_current_user');
+  window.location.href = 'login.html';
+}
+
+(function(){
+  const links = document.querySelectorAll('.navbar a');
+  const currentPage = window.location.pathname.split("/").pop();
+  links.forEach(link => {
+    link.classList.toggle('active', link.getAttribute("href") === currentPage);
+  });
+})();
+</script>
+<script src="../js/settings.js"></script>
+<script src="/js/solar-chatbot.js"></script>
+</body>
+</html>

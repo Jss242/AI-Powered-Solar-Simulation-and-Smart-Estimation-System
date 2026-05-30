@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Learn More - Solar Tracking System</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 30px 20px;
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    p {
+      line-height: 1.8;
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+
+    .section {
+      margin: 60px 0;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    img {
+      width: 100%;
+      max-width: 700px;
+      display: block;
+      margin: 25px auto;
+      border-radius: 12px;
+      transition: transform 0.4s;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+    }
+
+    /* BUTTON */
+    .center {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .back-btn {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      background: #00c6ff;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #0095cc;
+    }
+
+    .navbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px 20px;background:rgba(255,255,255,0.1);border-radius:30px;margin-bottom:24px;}
+    .navbar a{color:#fff;text-decoration:none;padding:10px 18px;border-radius:12px;font-weight:600;transition:background .2s,transform .2s;}
+    .navbar a:hover{background:rgba(255,255,255,0.15);transform:translateY(-1px);}
+    .navbar a.active{background:rgba(255,255,255,0.25);color:#111;}
+
+    /* SPINNER */
+    .spinner {
+      display: none;
+      width: 14px;
+      height: 14px;
+      margin-left: 8px;
+      border: 2px solid white;
+      border-top: 2px solid transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    .back-btn.loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <a href="home.html" data-i18n="nav.home">🏠 Home</a>
+  <a href="dashboard.html" data-i18n="nav.dashboard">📊 Dashboard</a>
+  <a href="simulation.html" data-i18n="nav.simulation">🔬 Simulation</a>
+  <a href="estimation.html" data-i18n="nav.estimation">💰 Estimation</a>
+  <a href="reports.html" data-i18n="nav.reports">📄 Reports</a>
+  <a href="learn.html" class="active" data-i18n="nav.learn">📘 Learn</a>
+</nav>
+
+<div class="container">
+
+  <h1>🌞 Learn More About Solar Tracking System</h1>
+
+  <div class="section">
+    <h2>📘 Introduction</h2>
+    <p><h3>
+      A solar tracking system is an intelligent mechanism that automatically adjusts the position of solar panels 
+      to follow the movement of the sun. Unlike fixed solar panels, which remain static throughout the day, 
+      tracking systems dynamically align themselves to capture maximum sunlight exposure.</h3>
+    </p>
+    <p><h3>
+      This significantly increases energy efficiency and ensures that solar panels operate at their highest potential. 
+      These systems are widely used in solar farms, industries, and advanced renewable energy projects.</h3>
+    </p>
+    <img src="https://images.unsplash.com/photo-1558449028-b53a39d100fc?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8c29sYXIlMjBlbmVyZ3l8ZW58MHx8MHx8fDA%3D">
+  </div>
+
+  <div class="section">
+    <h2>⚙️ Types of Solar Tracking Systems</h2>
+    <p><h3>
+      Solar tracking systems are mainly classified into single-axis and dual-axis trackers. Single-axis trackers 
+      rotate in one direction, usually from east to west, following the sun’s daily path. They are cost-effective 
+      and widely used in commercial applications.</h3>
+    </p>
+    <p><h3>
+      Dual-axis trackers, on the other hand, move both horizontally and vertically, allowing them to follow the sun 
+      more precisely. Although they provide higher efficiency, they are more complex and expensive.</h3>
+    </p>
+    <img src="https://lirp.cdn-website.com/5cb12704/dms3rep/multi/opt/www.sunbasedata.com+%2826%29-640w.png">
+  </div>
+
+  <div class="section">
+    <h2>🔩 Components</h2>
+    <p><h3>
+      A solar tracking system consists of several components such as solar panels, sensors, controllers, motors, 
+      and supporting structures. Sensors detect sunlight intensity and direction, while the controller processes 
+      this data and sends signals to motors.</h3>
+    </p>
+    <p><h3>
+      The motors then adjust the panel’s orientation accordingly, ensuring maximum sunlight exposure throughout the day.</h3>
+    </p>
+    <img src="https://plus.unsplash.com/premium_vector-1719419318633-1a91e57ef909?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YWklMjBzb2xhciUyMHRyYWNraW5nJTIwc3lzdGVtJTIwcmVsYXRlZCUyMGJhY2tncm91bmQlMjBpbWFnZXN8ZW58MHx8MHx8fDA%3D">
+  </div>
+
+  <div class="section">
+    <h2>🔄 Working Principle</h2>
+    <p><h3>
+      The system operates by continuously monitoring sunlight using sensors. These sensors feed real-time data to 
+      a controller, which calculates the optimal position for the solar panels. Based on this, motors adjust the 
+      panel angle dynamically.</h3>
+    </p>
+    <p><h3>
+      This continuous movement ensures that solar panels are always aligned with the sun, maximizing energy generation.</h3>
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>🤖 Role of Artificial Intelligence</h2>
+    <p><h3>
+      Artificial Intelligence enhances solar tracking systems by predicting sunlight patterns, weather conditions, 
+      and seasonal variations. Instead of simply reacting to sunlight, AI allows the system to make intelligent decisions.
+    </h3></p>
+    <p><h3>
+      This leads to improved efficiency, reduced energy loss, and smarter energy management systems.
+    </h3></p>
+  </div>
+
+  <div class="section">
+    <h2>⚡ Advantages & ⚠️ Disadvantages</h2>
+    <p><h3>
+      Solar tracking systems increase energy output by up to 40%, making them highly efficient compared to fixed panels. 
+      However, they require higher initial investment and maintenance due to their mechanical components.</h3>
+    </p>
+  </div>
+
+  <div class="section">
+    <h2>🌍 Applications & Future Scope</h2>
+    <p><h3>
+      These systems are used in solar farms, smart cities, industries, and space technologies. With advancements in AI 
+      and IoT, future solar tracking systems will become fully autonomous and more efficient.</h3>
+    </p>
+    <img src="data:image/jpeg;base64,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">
+  </div>
+
+  <div class="center">
+    <button class="back-btn" id="backBtn" onclick="goBack(event)">
+      ⬅ Back to Home
+      <span class="spinner"></span>
+    </button>
+  </div>
+
+</div>
+
+<script>
+  // Scroll animation
+  const sections = document.querySelectorAll(".section");
+
+  window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+      const top = sec.getBoundingClientRect().top;
+      if (top < window.innerHeight - 100) {
+        sec.classList.add("show");
+      }
+    });
+  });
+
+  // Back button animation
+  function goBack(e) {
+    e.preventDefault();
+    const btn = document.getElementById("backBtn");
+
+    btn.classList.add("loading");
+    btn.disabled = true;
+
+    setTimeout(() => {
+      window.location.href = "home.html";
+    }, 1000);
+  }
+</script>
+<script src="../js/settings.js"></script>
+
+</body>
+</html>

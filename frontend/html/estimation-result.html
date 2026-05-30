@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar Report</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="../js/pdf-utils.js"></script>
+
+<style>
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#f9f3c8,#c8ecd8,#a8dde0);
+  margin:0;
+  padding:0;
+}
+
+/* NAVBAR */
+.navbar{
+  background:#fff;
+  border-radius:15px;
+  margin:20px auto;
+  max-width:1000px;
+  padding:12px 20px;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  flex-wrap:wrap;
+}
+.navbar a{
+  text-decoration:none;
+  padding:10px 18px;
+  border-radius:10px;
+  font-weight:600;
+  font-size:14px;
+  color:#555;
+  transition:background 0.2s;
+}
+.navbar a:hover{background:#f0f0f0;}
+.navbar a.active{
+  background:#f5c400;
+  color:#000;
+}
+
+/* Loader */
+#loader{
+  height:70vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.spinner{
+  width:60px;
+  height:60px;
+  border:6px solid #eee;
+  border-top:6px solid #f5c400;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{100%{transform:rotate(360deg);}}
+
+/* Content */
+#content{display:none;max-width:1000px;margin:auto;padding:0 20px 20px;}
+
+.card{
+  background:#fff;
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+
+.highlight{font-size:22px;font-weight:bold;}
+
+button{
+  padding:10px 15px;
+  background:#f5c400;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-family:'Poppins',sans-serif;
+  font-weight:600;
+}
+button:hover{background:#e6b800;}
+.net-metering-positive{color:#1f7d20;font-weight:700;}
+.net-metering-negative{color:#c62828;font-weight:700;}
+.net-metering-neutral{color:#444;font-weight:700;}
+.fixed-actions{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  padding:14px 20px;
+  background:rgba(255,255,255,0.92);
+  border-top:1px solid rgba(0,0,0,0.08);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+body{padding-bottom:100px;}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="dashboard.html" data-i18n="nav.home">🏠 Home</a>
+  <a href="simulation.html" data-i18n="nav.simulation">🏔️ Simulation</a>
+  <a href="estimation.html" class="active" data-i18n="nav.estimation">💰 Estimation</a>
+  <a href="reports.html" data-i18n="nav.reports">📋 Reports</a>
+  <a href="energy.html" data-i18n="nav.energy">⚡ Energy</a>
+  <a href="settings.html" data-i18n="nav.settings">⚙️ Settings</a>
+</nav>
+
+<div id="loader">
+<div class="spinner"></div>
+<p>Analyzing solar data...</p>
+<p id="loaderSuggestion" style="margin-top:16px;font-style:italic;font-weight:700;color:#333;max-width:700px;text-align:center;"></p>
+</div>
+
+<div id="content">
+
+<h2 style="max-width:1000px;margin:0 auto 10px;padding:0 20px;">⚡ Solar Estimation Report</h2>
+
+<div class="card">
+<h3>System Size</h3>
+<p>Required: <span id="required"></span></p>
+<p>Possible: <span id="possible"></span></p>
+<p class="highlight">Final: <span id="final"></span></p>
+</div>
+
+<div class="card grid">
+<div>
+<h3>Cost Breakdown</h3>
+<p>Panels: <span id="panelCost"></span></p>
+<p>Inverter: <span id="invCost"></span></p>
+<p>Installation: <span id="instCost"></span></p>
+<p>Panel Count: <span id="panelCount"></span></p>
+<p>Cost/kW: <span id="costPerKW"></span></p>
+<p>Labour: <span id="labour"></span></p>
+<p>Total: <span id="total"></span></p>
+<p>Subsidy: <span id="subsidy"></span></p>
+<p class="highlight">Final: <span id="finalCost"></span></p>
+</div>
+
+<div>
+<canvas id="costChart"></canvas>
+</div>
+</div>
+
+<div class="card grid">
+<div>
+<h3>Energy Output</h3>
+<p>Monthly: <span id="monthly"></span></p>
+<p>Annual: <span id="annual"></span></p>
+</div>
+
+<div>
+<canvas id="energyChart"></canvas>
+</div>
+</div>
+
+<div class="card">
+<h3>Net Metering / Export</h3>
+<p>Estimated credit or shortfall: <span id="netMeteringAmount"></span></p>
+<p id="netMeteringMsg" style="margin-top:10px;line-height:1.6;color:#375a2c;"></p>
+</div>
+
+<div class="card">
+<h3>ROI</h3>
+<p>Monthly Saving: <span id="saving"></span></p>
+<p>Payback: <span id="payback"></span></p>
+<p>25 Year Savings: <span id="lifetime"></span></p>
+</div>
+
+<div class="card">
+<h3>Suggestions</h3>
+<p id="suggest"></p>
+</div>
+
+</div>
+
+<div class="fixed-actions">
+  <button onclick="downloadReport()">⬇️ Download</button>
+  <button onclick="goBack()">← Back</button>
+</div>
+
+<script src="../js/estimation.js"></script>
+<script src="../js/settings.js"></script>
+<script src="/js/solar-chatbot.js"></script>
+</body>
+</html>

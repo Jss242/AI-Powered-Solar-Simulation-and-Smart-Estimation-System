@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulation Result – AI Solar Tracking System</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.152/build/three.module.js"
+  }
+}
+</script>
+<style>
+body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#f9f3c8,#c8ecd8,#a8dde0);margin:0;padding:0;}
+.navbar{background:#fff;border-radius:15px;margin:20px auto;max-width:1000px;padding:12px 20px;display:flex;justify-content:center;gap:10px;box-shadow:0 10px 25px rgba(0,0,0,0.08);flex-wrap:wrap;}
+.navbar a{text-decoration:none;padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;color:#555;transition:background 0.2s;}
+.navbar a:hover{background:#f0f0f0;}
+.navbar a.active{background:#f5c400;color:#000;}
+#loader{height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;}
+.spinner{width:60px;height:60px;border:6px solid #eee;border-top:6px solid #f5c400;border-radius:50%;animation:spin 1s linear infinite;}
+@keyframes spin{100%{transform:rotate(360deg);}}
+#content{display:none;max-width:1000px;margin:auto;padding:0 20px 20px;}
+.card{background:#fff;padding:20px;border-radius:15px;margin-bottom:20px;box-shadow:0 10px 25px rgba(0,0,0,0.08);}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.highlight{font-size:22px;font-weight:bold;}
+button{padding:10px 15px;background:#f5c400;border:none;border-radius:8px;cursor:pointer;font-family:'Poppins',sans-serif;font-weight:600;}
+button:hover{background:#e6b800;}
+.note{font-size:14px;color:#555;line-height:1.6;}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="dashboard.html">🏠 Home</a>
+  <a href="simulation.html">🔬 Simulation</a>
+  <a href="estimation.html">💰 Estimation</a>
+  <a href="reports.html">📄 Reports</a>
+  <a href="energy.html">⚡ Energy</a>
+  <a href="settings.html">⚙️ Settings</a>
+</nav>
+<div id="loader">
+  <div class="spinner"></div>
+  <p>Loading simulation output...</p>
+</div>
+<div id="content">
+  <div id="simulationStage" style="background:linear-gradient(180deg,rgba(219,244,229,0.95),rgba(255,255,255,0.65));border-radius:24px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,0.12);margin-bottom:24px;">
+    <h2 style="margin:0 0 10px;">🌿 Simulation Preview</h2>
+    <div id="threeResultContainer" style="height:520px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,rgba(17,77,54,0.92),rgba(55,151,91,0.45));box-shadow:0 12px 30px rgba(0,0,0,0.12);"></div>
+    <p class="note" style="margin-top:14px;">The 3D scene shows fixed and AI tracker panel behavior under your input conditions. Watch the sun move across the sky as the tracker follows it.</p>
+  </div>
+  <div class="card">
+    <div class="grid" style="grid-template-columns:repeat(2,minmax(200px,1fr));gap:18px;">
+      <div><strong>Date</strong><p id="rDate"></p></div>
+      <div><strong>Sunlight</strong><p id="rSunlight"></p></div>
+      <div><strong>Temperature</strong><p id="rTemp"></p></div>
+      <div><strong>System Loss</strong><p id="rLoss"></p></div>
+      <div><strong>Panel Angle</strong><p id="rAngle"></p></div>
+    </div>
+  </div>
+  <div class="card grid" style="grid-template-columns:1.2fr 1fr;gap:20px;">
+    <div style="display:grid;gap:18px;">
+      <div style="padding:18px;background:#f0fff4;border-radius:16px;">
+        <h3>Fixed Panel</h3>
+        <p>Efficiency: <strong id="rFixedEff"></strong></p>
+        <p>Power: <strong id="rFixedPow"></strong></p>
+        <p>Energy/day: <strong id="rFixedE"></strong></p>
+      </div>
+      <div style="padding:18px;background:#fff9e6;border-radius:16px;">
+        <h3>AI Tracker</h3>
+        <p>Efficiency: <strong id="rAiEff"></strong></p>
+        <p>Power: <strong id="rAiPow"></strong></p>
+        <p>Energy/day: <strong id="rAiE"></strong></p>
+      </div>
+    </div>
+    <div style="padding:18px;background:#eef6ff;border-radius:16px;">
+      <h3>Performance</h3>
+      <p><strong>AI Gain:</strong> <span id="rGain"></span></p>
+      <p><strong>CO₂ Saved:</strong> <span id="rCO2"></span></p>
+      <p><strong>Outcome:</strong></p>
+      <p id="rSummary" class="note"></p>
+    </div>
+  </div>
+  <button onclick="goBack()" style="margin-top:10px;">← Back to Simulation</button>
+</div>
+<script type="module" src="../js/simulation3d.js"></script>
+<script src="../js/settings.js"></script>
+<script>
+  document.querySelector('.navbar a[href="simulation.html"]').classList.add('active');
+  window.addEventListener('load', function(){
+    const data = sessionStorage.getItem('solarSimulationReport');
+    if(!data){ window.location.href='simulation.html'; return; }
+    const r = JSON.parse(data);
+    document.getElementById('rDate').textContent      = r.date;
+    document.getElementById('rSunlight').textContent  = r.sunlight+' W/m²';
+    document.getElementById('rTemp').textContent      = r.temp+' °C';
+    document.getElementById('rLoss').textContent      = r.loss+' %';
+    document.getElementById('rFixedEff').textContent  = r.fixedEff+' %';
+    document.getElementById('rFixedPow').textContent  = r.fixedPow+' W';
+    document.getElementById('rFixedE').textContent    = r.fixedE+' kWh';
+    document.getElementById('rAiEff').textContent     = r.aiEff+' %';
+    document.getElementById('rAiPow').textContent     = r.aiPow+' W';
+    document.getElementById('rAiE').textContent       = r.aiE+' kWh';
+    document.getElementById('rGain').textContent      = (r.gain>=0?'+':'')+r.gain+' %';
+    document.getElementById('rCO2').textContent       = r.co2Saved+' kg';
+    document.getElementById('rAngle').textContent     = r.angle+' °';
+    document.getElementById('rSummary').textContent   = r.gain >= 0 ? 'The AI tracker delivered higher output than the fixed panel, improving daily generation and reducing emissions.' : 'The AI tracker did not outperform the fixed panel significantly under these conditions; check panel angle and loss settings.';
+    document.getElementById('loader').style.display = 'none';
+    document.getElementById('content').style.display = 'block';
+    if (typeof startSimulationResult === 'function') {
+      startSimulationResult();
+    }
+  });
+  function goBack(){ window.location.href='simulation.html'; }
+</script>
+<script src="/js/solar-chatbot.js"></script>
+</body>
+</html>

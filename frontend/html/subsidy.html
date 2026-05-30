@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Solar Subsidy Information — PM Surya Ghar Yojana</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap"/>
+  <style>
+    :root {
+      --navy: #0a2240;
+      --navy2: #0e2f58;
+      --gold: #c8960a;
+      --gold2: #f0a500;
+      --saffron: #FF671F;
+      --green: #046A38;
+      --white: #ffffff;
+      --off-white: #f8f6f1;
+      --border: #d4c9a8;
+      --text: #1a1a2e;
+      --muted: #5a5a7a;
+      --card-bg: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── TOP GOVT STRIPE ── */
+    .govt-stripe {
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--gold);
+    }
+    .govt-stripe .left { display: flex; align-items: center; gap: 10px; }
+    .govt-stripe img { height: 28px; }
+    .flag-bar {
+      display: flex;
+      height: 4px;
+    }
+    .flag-bar div { flex: 1; }
+    .flag-saffron { background: #FF671F; }
+    .flag-white   { background: #ffffff; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; }
+    .flag-green   { background: #046A38; }
+
+    /* ── HEADER ── */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+      color: #fff;
+      padding: 0 32px;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .emblem {
+      width: 80px; height: 80px;
+      background: radial-gradient(circle, #fff3d0, #f0c030);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px;
+      flex-shrink: 0;
+      border: 3px solid var(--gold2);
+      box-shadow: 0 0 0 4px rgba(240,165,0,0.2);
+    }
+    .header-titles { flex: 1; }
+    .header-ministry {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #aac4e8;
+      margin-bottom: 4px;
+    }
+    .header-title {
+      font-family: 'EB Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #fff;
+    }
+    .header-subtitle {
+      font-size: 13px;
+      color: #c8ddf5;
+      margin-top: 5px;
+    }
+    .header-badge {
+      background: var(--saffron);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── NAV BAR ── */
+    .page-nav {
+      background: #fff;
+      border-bottom: 2px solid var(--border);
+      padding: 0 32px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+      align-items: center;
+    }
+    .nav-back {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 20px 14px 0;
+      font-size: 13px;
+      color: var(--navy);
+      font-weight: 500;
+      text-decoration: none;
+      border-right: 1px solid var(--border);
+      margin-right: 20px;
+      transition: color 0.15s;
+    }
+    .nav-back:hover { color: var(--gold); }
+    .nav-links { display: flex; gap: 0; }
+    .nav-link {
+      padding: 14px 18px;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 3px solid transparent;
+      transition: all 0.15s;
+      cursor: pointer;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--navy);
+      border-bottom-color: var(--gold2);
+    }
+
+    /* ── HERO NOTICE ── */
+    .hero-notice {
+      background: linear-gradient(135deg, #fff8e8, #fff3d0);
+      border-top: 4px solid var(--gold2);
+      border-bottom: 1px solid #e8d8a0;
+      padding: 20px 32px;
+    }
+    .hero-notice-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .notice-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .notice-text strong {
+      display: block;
+      font-size: 15px;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+    .notice-text span { font-size: 13px; color: var(--muted); }
+    .notice-apply-btn {
+      margin-left: auto;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+    .notice-apply-btn:hover { background: var(--navy2); }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px 32px;
+    }
+
+    /* Section heading */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .section-heading-bar {
+      width: 4px;
+      height: 28px;
+      background: linear-gradient(to bottom, var(--gold2), var(--saffron));
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .section-heading h2 {
+      font-family: 'EB Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .section-heading p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── SCHEME OVERVIEW CARDS ── */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .overview-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .overview-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.09);
+    }
+    .overview-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold2), var(--saffron));
+    }
+    .overview-card .card-icon { font-size: 28px; margin-bottom: 10px; }
+    .overview-card .card-value {
+      font-family: 'EB Garamond', serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .overview-card .card-unit {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .overview-card .card-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* ── SUBSIDY TABLE ── */
+    .table-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 36px;
+    }
+    .table-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .table-header h3 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .table-header .th-badge {
+      margin-left: auto;
+      background: var(--gold2);
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead tr {
+      background: #f0ebe0;
+      border-bottom: 2px solid var(--border);
+    }
+    thead th {
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--navy);
+      text-align: left;
+    }
+    tbody tr {
+      border-bottom: 1px solid #ede8de;
+      transition: background 0.12s;
+    }
+    tbody tr:hover { background: #fdf9f2; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td {
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .td-highlight {
+      font-weight: 600;
+      color: var(--green);
+      font-size: 15px;
+    }
+    .td-amount {
+      font-weight: 700;
+      color: var(--navy);
+      font-family: 'EB Garamond', serif;
+      font-size: 16px;
+    }
+    .td-badge {
+      display: inline-block;
+      background: #e8f5ee;
+      color: var(--green);
+      border: 1px solid #b8dfc8;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* ── TWO COLUMN LAYOUT ── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 36px; }
+
+    /* ── INFO CARDS ── */
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .info-card-header {
+      background: #f5f0e8;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-card-header h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .info-card-body { padding: 18px; }
+
+    /* Eligibility list */
+    .eligibility-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .eligibility-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .eligibility-list li .check {
+      width: 20px; height: 20px;
+      background: var(--green);
+      color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .eligibility-list li .cross {
+      width: 20px; height: 20px;
+      background: #c0392b;
+      color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Documents list */
+    .doc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .doc-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #f8f6f1;
+      border: 1px solid #ede8de;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .doc-list li .doc-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .doc-list li .doc-name { flex: 1; font-weight: 500; }
+    .doc-list li .doc-type {
+      font-size: 10px;
+      background: #e8edf5;
+      color: var(--navy);
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    /* ── PROCESS STEPS ── */
+    .process-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 36px;
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      position: relative;
+      padding: 28px 20px;
+      gap: 8px;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 50px;
+      left: calc(10% + 20px);
+      right: calc(10% + 20px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold2), var(--saffron));
+      z-index: 0;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--navy), var(--navy2));
+      color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+      border: 3px solid var(--gold2);
+      box-shadow: 0 0 0 3px rgba(240,165,0,0.15);
+    }
+    .step-title { font-size: 12px; font-weight: 600; color: var(--navy); line-height: 1.3; }
+    .step-desc { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+    /* ── SAVINGS CALCULATOR PREVIEW ── */
+    .calculator-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a6e 100%);
+      border-radius: 10px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .calculator-banner::before {
+      content: '☀';
+      position: absolute;
+      right: -20px; top: -20px;
+      font-size: 160px;
+      opacity: 0.05;
+      color: #fff;
+    }
+    .calc-text { flex: 1; }
+    .calc-text h3 {
+      font-family: 'EB Garamond', serif;
+      font-size: 24px;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .calc-text p { font-size: 13px; color: #aac4e8; line-height: 1.6; }
+    .calc-savings {
+      display: flex;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+    .calc-stat { text-align: center; }
+    .calc-stat .val {
+      font-family: 'EB Garamond', serif;
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--gold2);
+      line-height: 1;
+    }
+    .calc-stat .lbl { font-size: 11px; color: #8ab0d8; margin-top: 3px; }
+    .calc-btn {
+      background: linear-gradient(135deg, var(--gold2), var(--saffron));
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: opacity 0.15s;
+    }
+    .calc-btn:hover { opacity: 0.9; }
+
+    /* ── FAQ ── */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .faq-q {
+      padding: 15px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s;
+      user-select: none;
+    }
+    .faq-q:hover { background: #fdf8ee; }
+    .faq-q .faq-icon {
+      width: 22px; height: 22px;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .faq-item.open .faq-q .faq-icon {
+      transform: rotate(45deg);
+      background: var(--gold2);
+    }
+    .faq-a {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.7;
+      border-top: 1px solid #ede8de;
+      background: #fdf9f4;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── DISCLAIMER ── */
+    .disclaimer {
+      background: #f0ebe0;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold2);
+      border-radius: 6px;
+      padding: 16px 18px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .disclaimer strong { color: var(--navy); }
+
+    /* ── FOOTER ── */
+    .page-footer {
+      background: var(--navy);
+      color: #8aa8c8;
+      text-align: center;
+      padding: 20px 32px;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+    .page-footer a { color: var(--gold2); text-decoration: none; }
+
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.5s ease forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in:nth-child(1){animation-delay:0.05s}
+    .fade-in:nth-child(2){animation-delay:0.1s}
+    .fade-in:nth-child(3){animation-delay:0.15s}
+    .fade-in:nth-child(4){animation-delay:0.2s}
+
+    @media(max-width:768px){
+      .overview-grid { grid-template-columns: repeat(2,1fr); }
+      .two-col { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      .process-steps::before { display: none; }
+      .calculator-banner { flex-direction: column; text-align: center; }
+      .calc-savings { justify-content: center; }
+      .header-inner { flex-direction: column; text-align: center; }
+      .govt-stripe { flex-direction: column; gap: 4px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Government stripe -->
+<div class="govt-stripe">
+  <div class="left">
+    <span>🇮🇳</span>
+    <span><strong>Government of India</strong> · Ministry of New and Renewable Energy (MNRE)</span>
+  </div>
+  <span>Last Updated: May 2026 &nbsp;|&nbsp; PM Surya Ghar: Muft Bijli Yojana</span>
+</div>
+<div class="flag-bar">
+  <div class="flag-saffron"></div>
+  <div class="flag-white"></div>
+  <div class="flag-green"></div>
+</div>
+
+<!-- Header -->
+<div class="site-header">
+  <div class="header-inner">
+    <div class="emblem">☀️</div>
+    <div class="header-titles">
+      <div class="header-ministry">Ministry of New &amp; Renewable Energy · Government of India</div>
+      <div class="header-title">PM Surya Ghar: Muft Bijli Yojana</div>
+      <div class="header-subtitle">Rooftop Solar Subsidy Scheme · Empowering Every Indian Household with Clean Energy</div>
+    </div>
+    <div class="header-badge">ACTIVE SCHEME</div>
+  </div>
+</div>
+
+<!-- Sticky Nav -->
+<nav class="page-nav">
+  <div class="nav-inner">
+    <a href="dashboard.html" class="nav-back">← Dashboard</a>
+    <div class="nav-links">
+      <a class="nav-link active" onclick="scrollTo('overview')">Overview</a>
+     
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Notice -->
+<div class="hero-notice">
+  <div class="hero-notice-inner">
+    <div class="notice-icon">📢</div>
+    <div class="notice-text">
+      <strong>Important Notice: Applications are Open — February 2024 Onwards</strong>
+      <span>1 crore households targeted. Over 13 lakh applications received. Apply now on the official PM Surya Ghar portal.</span>
+    </div>
+    <a href="https://pmsuryaghar.gov.in" target="_blank" class="notice-apply-btn">Apply on Official Portal →</a>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-content">
+
+  <!-- Overview Cards -->
+  <div id="overview" style="margin-bottom:20px;">
+    <div class="section-heading">
+      <div class="section-heading-bar"></div>
+      <div>
+        <h2>Scheme at a Glance</h2>
+        <p>Key highlights of the PM Surya Ghar: Muft Bijli Yojana</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="overview-grid">
+    <div class="overview-card fade-in">
+      <div class="card-icon">🏠</div>
+      <div class="card-value">1 Cr</div>
+      <div class="card-unit">Households Targeted</div>
+      <div class="card-label">Rooftop solar installation target across India</div>
+    </div>
+    <div class="overview-card fade-in">
+      <div class="card-icon">💰</div>
+      <div class="card-value">₹78,000</div>
+      <div class="card-unit">Max Subsidy Amount</div>
+      <div class="card-label">For 3 kW residential rooftop solar system</div>
+    </div>
+    <div class="overview-card fade-in">
+      <div class="card-icon">⚡</div>
+      <div class="card-value">300</div>
+      <div class="card-unit">Units Free/Month</div>
+      <div class="card-label">Free electricity for eligible households every month</div>
+    </div>
+    <div class="overview-card fade-in">
+      <div class="card-icon">📅</div>
+      <div class="card-value">25</div>
+      <div class="card-unit">Year Panel Life</div>
+      <div class="card-label">Long-term investment with guaranteed performance warranty</div>
+    </div>
+  </div>
+
+  <!-- Subsidy Slab Table -->
+  <div id="subsidy-table" style="padding-top:10px;">
+    <div class="section-heading">
+      <div class="section-heading-bar"></div>
+      <div>
+        <h2>Central Financial Assistance (CFA) Slabs</h2>
+        <p>Official subsidy rates as per MNRE guidelines — residential rooftop systems</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-section" style="margin-bottom:36px;">
+    <div class="table-header">
+      <span>📋</span>
+      <h3>Subsidy Structure — Residential Category</h3>
+      <span class="th-badge">OFFICIAL RATES</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>System Capacity</th>
+          <th>Subsidy Rate</th>
+          <th>Max Subsidy Amount</th>
+          <th>Approx. System Cost</th>
+          <th>Your Final Cost</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Up to 2 kW</strong></td>
+          <td class="td-highlight">40%</td>
+          <td class="td-amount">₹30,000</td>
+          <td>₹75,000 – ₹1,00,000</td>
+          <td>₹45,000 – ₹70,000</td>
+          <td><span class="td-badge">✓ Eligible</span></td>
+        </tr>
+        <tr>
+          <td><strong>2 kW – 3 kW</strong></td>
+          <td class="td-highlight">40%</td>
+          <td class="td-amount">₹78,000</td>
+          <td>₹1,00,000 – ₹1,50,000</td>
+          <td>₹72,000 – ₹1,22,000</td>
+          <td><span class="td-badge">✓ Eligible</span></td>
+        </tr>
+        <tr>
+          <td><strong>3 kW – 10 kW</strong></td>
+          <td class="td-highlight">20%</td>
+          <td class="td-amount">₹78,000</td>
+          <td>₹1,50,000 – ₹4,50,000</td>
+          <td>₹1,22,000 – ₹3,72,000</td>
+          <td><span class="td-badge">✓ Eligible</span></td>
+        </tr>
+        <tr>
+          <td><strong>Above 10 kW</strong></td>
+          <td style="color:#c0392b; font-weight:600;">No CFA</td>
+          <td class="td-amount">₹0</td>
+          <td>₹4,50,000+</td>
+          <td>Full Market Price</td>
+          <td><span style="display:inline-block;background:#fde8e8;color:#c0392b;border:1px solid #f5b8b8;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;">✗ Not Covered</span></td>
+        </tr>
+        <tr style="background:#f5fff8;">
+          <td><strong>Group Housing / RWA</strong></td>
+          <td class="td-highlight">20%</td>
+          <td class="td-amount">₹78,000/house</td>
+          <td>Varies</td>
+          <td>Varies</td>
+          <td><span class="td-badge">✓ Eligible</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Eligibility + Documents -->
+  <div id="eligibility" class="two-col">
+    <div class="info-card">
+      <div class="info-card-header">
+        <span>✅</span>
+        <h3>Eligibility Criteria</h3>
+      </div>
+      <div class="info-card-body">
+        <ul class="eligibility-list">
+          <li><span class="check">✓</span> Indian citizen with a valid residential property</li>
+          <li><span class="check">✓</span> Must have a valid domestic electricity connection (meter)</li>
+          <li><span class="check">✓</span> Rooftop area of at least 10 sq. meters available</li>
+          <li><span class="check">✓</span> Applicant must be property/house owner (not tenant)</li>
+          <li><span class="check">✓</span> Net metering agreement with local DISCOM required</li>
+          <li><span class="check">✓</span> Empanelled vendor must be used for installation</li>
+          <li><span class="cross">✗</span> Commercial/industrial properties not covered under CFA</li>
+          <li><span class="cross">✗</span> Systems above 10 kW residential not eligible for subsidy</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">
+        <span>📄</span>
+        <h3>Documents Required</h3>
+      </div>
+      <div class="info-card-body">
+        <ul class="doc-list">
+          <li><span class="doc-icon">🪪</span><span class="doc-name">Aadhaar Card</span><span class="doc-type">Identity Proof</span></li>
+          <li><span class="doc-icon">⚡</span><span class="doc-name">Latest Electricity Bill</span><span class="doc-type">Consumer Number</span></li>
+          <li><span class="doc-icon">🏠</span><span class="doc-name">Property Ownership Proof</span><span class="doc-type">Title Deed / Patta</span></li>
+          <li><span class="doc-icon">🏦</span><span class="doc-name">Bank Account Details</span><span class="doc-type">Passbook / Statement</span></li>
+          <li><span class="doc-icon">📸</span><span class="doc-name">Rooftop Photos</span><span class="doc-type">Site Assessment</span></li>
+          <li><span class="doc-icon">📱</span><span class="doc-name">Mobile No. linked to Aadhaar</span><span class="doc-type">OTP Verification</span></li>
+          <li><span class="doc-icon">📋</span><span class="doc-name">Installation Certificate</span><span class="doc-type">Post-Installation</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Process Steps -->
+  <div id="process">
+    <div class="section-heading">
+      <div class="section-heading-bar"></div>
+      <div>
+        <h2>Application Process</h2>
+        <p>Simple 5-step process to avail subsidy — fully online through the official portal</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="process-section" style="margin-bottom:36px;">
+    <div class="table-header">
+      <span>🔄</span>
+      <h3>Step-by-Step Application Guide</h3>
+    </div>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Register Online</div>
+        <div class="step-desc">Visit pmsuryaghar.gov.in and register with Aadhaar &amp; electricity consumer number</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Apply for Feasibility</div>
+        <div class="step-desc">Submit application to your DISCOM for technical feasibility approval</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Install System</div>
+        <div class="step-desc">Choose an empanelled vendor &amp; install the approved solar system on your rooftop</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-title">Net Meter &amp; Inspection</div>
+        <div class="step-desc">DISCOM installs net meter &amp; conducts site inspection after installation</div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-title">Subsidy Credited</div>
+        <div class="step-desc">Subsidy amount directly credited to your bank account within 30 days</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Savings Banner -->
+  <div class="calculator-banner">
+    <div class="calc-text">
+      <h3>See How Much You Can Save</h3>
+      <p>Use our AI-powered estimation tool to calculate your exact subsidy amount, system cost, payback period, and 25-year savings — customized for your location and electricity usage.</p>
+    </div>
+    <div class="calc-savings">
+      <div class="calc-stat">
+        <div class="val">4–8</div>
+        <div class="lbl">Yrs Payback</div>
+      </div>
+      <div class="calc-stat">
+        <div class="val">₹2L+</div>
+        <div class="lbl">25-yr Savings</div>
+      </div>
+      <div class="calc-stat">
+        <div class="val">40%</div>
+        <div class="lbl">Subsidy</div>
+      </div>
+    </div>
+    <a href="estimation.html" class="calc-btn">Calculate My Savings →</a>
+  </div>
+
+  <!-- FAQ -->
+  <div id="faq">
+    <div class="section-heading">
+      <div class="section-heading-bar"></div>
+      <div>
+        <h2>Frequently Asked Questions</h2>
+        <p>Common queries about PM Surya Ghar Yojana</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item open">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Can I get subsidy if I live in a rented house?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a" style="display:block;">
+        No. The PM Surya Ghar subsidy is only available to the owner of the residential property. Tenants are not eligible to apply. The application must be submitted by the property owner using their electricity connection and Aadhaar.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        How long does it take to receive the subsidy amount?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        After successful installation, net meter installation, and DISCOM inspection, the subsidy amount is typically credited to your bank account within 30 days. The entire process from application to subsidy receipt usually takes 2–4 months depending on your DISCOM's processing speed.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Can I install more than 3 kW and still get subsidy?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        Yes. For systems between 3 kW and 10 kW, you receive a 20% subsidy capped at ₹78,000. However, the subsidy rate is lower (20%) compared to systems up to 3 kW which receive 40%. Systems above 10 kW do not qualify for central financial assistance.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        What is net metering and how does it benefit me?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        Net metering allows you to export excess solar electricity generated by your rooftop system back to the grid. Your electricity meter records both power consumed from the grid and power sent to the grid. At billing, you only pay for the net difference, effectively earning credits for excess generation — reducing your monthly electricity bill further.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Is the ₹78,000 subsidy per kW or total maximum?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        ₹78,000 is the total maximum central financial assistance (CFA) a household can receive under PM Surya Ghar, regardless of system size. For systems up to 2 kW, the subsidy is calculated at 40% of benchmark cost. Between 2–3 kW it scales up to ₹78,000. Above 3 kW, the cap remains at ₹78,000.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Can I avail a bank loan along with the subsidy?
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">
+        Yes. The government has partnered with leading banks to offer collateral-free loans of up to ₹2 lakh for rooftop solar installations. You can combine the CFA subsidy with a low-interest loan to minimize your upfront investment. Apply through the PM Surya Ghar portal which has integrated bank loan options.
+      </div>
+    </div>
+  </div>
+
+  <!-- Disclaimer -->
+  <div class="disclaimer">
+    <strong>Disclaimer:</strong> The subsidy amounts and eligibility criteria mentioned on this page are based on the PM Surya Ghar: Muft Bijli Yojana guidelines as of May 2026. Actual subsidy disbursement is subject to MNRE and DISCOM approval, availability of funds, and compliance with installation standards. This platform is not affiliated with the Government of India. For official and latest information, visit <strong>pmsuryaghar.gov.in</strong> or contact your local DISCOM.
+  </div>
+
+</div><!-- /main-content -->
+
+<!-- Footer -->
+<div class="page-footer">
+  <div>Solar Tracking &amp; Estimation System &nbsp;|&nbsp; Subsidy Information Portal</div>
+  <div>Data sourced from <a href="https://mnre.gov.in" target="_blank">MNRE</a> · <a href="https://pmsuryaghar.gov.in" target="_blank">PM Surya Ghar Portal</a> · Ministry of New &amp; Renewable Energy, Government of India</div>
+</div>
+
+<script>
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    item.classList.toggle('open');
+  }
+
+  function scrollTo(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  // Animate cards on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('fade-in'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.overview-card').forEach(c => observer.observe(c));
+</script>
+</body>
+</html>

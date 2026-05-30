@@ -1,0 +1,262 @@
+/* ============================================================
+   🌞 AI SOLAR TRACKING SYSTEM — PRO LEVEL UI
+   Clean White Theme + Premium Animations + Shadows
+   ============================================================ */
+
+/* RESET */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* BODY */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #ffffff;
+  color: #111;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* SMOOTH SCROLL */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ================= PAGE BACKGROUND ================= */
+.dash-bg {
+  background: #ffffff;
+  min-height: 100vh;
+  animation: fadeIn 0.6s ease;
+}
+
+/* ================= HEADER ================= */
+.page-header {
+  background: #ffffff;
+  padding: 18px 30px;
+  border-bottom: 1px solid #eee;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.page-header h1 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #111;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background: #ffffff;
+  border-bottom: 1px solid #eee;
+  flex-wrap: wrap;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #333;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.navbar a:hover {
+  background: #f5c400;
+  color: #111;
+  transform: translateY(-2px);
+}
+
+.navbar a.active {
+  background: #f5c400;
+  color: #111;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(245,196,0,0.4);
+}
+
+/* ================= CARD ================= */
+.card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.08),
+    0 2px 6px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  color: #111;
+  animation: fadeUp 0.6s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 16px 40px rgba(0,0,0,0.12),
+    0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* ================= INPUT ================= */
+.inp {
+  background: rgba(255,255,255,0.97);  /* brighter */
+  color: #111;
+  border: 1.5px solid #ccc;
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.inp:focus {
+  border-color: #f5c400;
+  box-shadow: 0 0 0 3px rgba(245,196,0,0.25);
+  outline: none;
+}
+
+.inp::placeholder {
+  color: #555;
+}
+
+/* ================= BUTTON YELLOW ================= */
+.btn-yellow {
+  background: linear-gradient(135deg, #f5c400, #ffd84d);
+  color: #111;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-yellow:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 18px rgba(245,196,0,0.4);
+}
+
+.btn-yellow:active {
+  transform: scale(0.97);
+}
+
+.btn-yellow:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ================= BUTTON BLACK ================= */
+.btn-black {
+  background: #111;
+  color: #fff;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-black:hover {
+  background: #333;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+}
+
+/* ================= SPINNER ================= */
+.spin {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0,0,0,0.2);
+  border-top-color: #111;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ================= MESSAGE ================= */
+.msg {
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-top: 10px;
+  display: none;
+}
+
+.msg.ok {
+  background: #d4edda;
+  color: #155724;
+}
+
+.msg.err {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* ================= TOAST ================= */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 14px;
+  animation: slideIn 0.4s ease;
+}
+
+.toast.ok { background: #28a745; }
+.toast.err { background: #dc3545; }
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+body.theme-default { background: #ffffff; color: #111; }
+body.theme-blue { background: linear-gradient(135deg,#d8e9f7,#eaf5fe); color: #111; }
+body.theme-purple { background: linear-gradient(135deg,#f0e4ff,#e8def7); color: #111; }
+body.theme-green { background: linear-gradient(135deg,#e6f8ea,#d9f1d7); color: #111; }
+body.theme-dark { background: #10131d; color: #eee; }
+body.theme-dark .page-header,
+body.theme-dark .navbar,
+body.theme-dark .sc { background: rgba(18,21,35,0.95); border-color: rgba(255,255,255,0.08); color: #eee; }
+body.theme-dark .navbar a { color: #ddd; }
+body.theme-dark .navbar a.active { background: #f5c400; color: #111; }
+body.theme-dark .fg input { background: #161a2a; border-color: #333; color: #eee; }
+body.theme-dark .lb,
+body.theme-dark .th { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16); color: #eee; }
+body.theme-dark .msg { color: #111; }

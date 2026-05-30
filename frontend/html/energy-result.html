@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Energy Results - AI Solar Tracking System</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/style.css"/>
+<link rel="stylesheet" href="../css/energy-result.css">
+</head>
+<body>
+<div class="page-title"><h1>Energy Results</h1></div>
+<nav class="navbar">
+  <a href="dashboard.html">Home</a>
+  <a href="simulation.html">Simulation</a>
+  <a href="estimation.html">Estimation</a>
+  <a href="reports.html">Reports</a>
+  <a href="energy.html" class="active">Energy</a>
+  <a href="settings.html">Settings</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- Back button -->
+  <div style="margin-bottom:20px;">
+    <a href="energy.html" class="btn-back">← Recalculate</a>
+  </div>
+
+  <!-- Section 1: Energy Output -->
+  <div class="sim-box">
+    <div class="sim-box-title">
+      <span>Energy Output</span>
+      <span class="sim-status" id="weatherBadge">—</span>
+    </div>
+    <div class="box-body">
+      <div class="result-grid">
+        <div class="result-card">
+          <h4>Daily Energy</h4>
+          <div class="value" id="dailyKwh">—</div>
+          <p class="note">AI-tracked output per day</p>
+        </div>
+        <div class="result-card">
+          <h4>Monthly Energy</h4>
+          <div class="value" id="monthlyKwh">—</div>
+          <p class="note">Estimated over 30 days</p>
+        </div>
+        <div class="result-card">
+          <h4>Yearly Energy</h4>
+          <div class="value" id="yearlyKwh">—</div>
+          <p class="note">Estimated over 365 days</p>
+        </div>
+        <div class="result-card highlight">
+          <h4>AI Gain vs Fixed</h4>
+          <div class="value" id="gainPct">—</div>
+          <p class="note">Extra energy from AI tracking</p>
+        </div>
+      </div>
+
+      <!-- Fixed vs AI comparison bars -->
+      <div style="margin-top:22px;">
+        <p class="section-title" style="margin-bottom:14px;">Fixed vs AI Comparison</p>
+        <div class="comparison-row">
+          <span class="comparison-label">Fixed Panel</span>
+          <div class="bar-track"><div class="bar-fill fixed" id="barFixed" style="width:0%"></div></div>
+          <span class="comparison-val" id="barFixedVal">—</span>
+        </div>
+        <div class="comparison-row">
+          <span class="comparison-label">AI Tracked</span>
+          <div class="bar-track"><div class="bar-fill ai" id="barAI" style="width:0%"></div></div>
+          <span class="comparison-val" id="barAIVal">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Real-Life Usage -->
+  <div class="sim-box">
+    <div class="sim-box-title">
+      <span>Real-Life Appliance Usage</span>
+      <span class="sim-status">Per Day</span>
+    </div>
+    <div class="box-body">
+      <p style="font-size:13px;color:#666;margin:0 0 18px;">
+        Based on your daily energy output, here's what you can power:
+      </p>
+      <div class="appliance-grid" id="applianceGrid">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: Insight Box -->
+  <div class="insight-box">
+    <div class="insight-icon">🌟</div>
+    <div class="insight-text">
+      <strong>System Insight</strong>
+      <span id="insightText">Loading insight…</span>
+    </div>
+  </div>
+
+  <!-- Section 4: Disclaimer -->
+  <div class="disclaimer">
+    ⚠️ Values are approximate and based on average usage conditions. Actual output may vary depending on installation quality, local weather, panel degradation, and other factors.
+  </div>
+
+</div>
+
+<script>
+(function(){
+  if(!localStorage.getItem('solar_current_user')) window.location.href='login.html';
+
+  function fmt(v, d){ return Number(v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+  const raw = localStorage.getItem('energy_result');
+  if(!raw){ window.location.href='energy.html'; return; }
+
+  const data = JSON.parse(raw);
+  const { totals, ai, fixed, percentGain, appliances, insight, inputs } = data;
+
+  // Weather label
+  const wLabel = { sunny:'☀️ Sunny', partly:'⛅ Partly Cloudy', cloudy:'☁️ Cloudy', rainy:'🌧️ Rainy' };
+  document.getElementById('weatherBadge').textContent = wLabel[inputs.weather] || '—';
+
+  // Energy output
+  document.getElementById('dailyKwh').textContent   = fmt(totals.daily, 2)   + ' kWh';
+  document.getElementById('monthlyKwh').textContent = fmt(totals.monthly, 1) + ' kWh';
+  document.getElementById('yearlyKwh').textContent  = fmt(totals.yearly, 0)  + ' kWh';
+  document.getElementById('gainPct').textContent    = '+' + fmt(percentGain, 1) + '%';
+
+  // Comparison bars
+  const maxVal = Math.max(ai.daily, fixed.daily) || 1;
+  document.getElementById('barFixed').style.width = ((fixed.daily / maxVal) * 100) + '%';
+  document.getElementById('barAI').style.width    = ((ai.daily   / maxVal) * 100) + '%';
+  document.getElementById('barFixedVal').textContent = fmt(fixed.daily, 2) + ' kWh';
+  document.getElementById('barAIVal').textContent    = fmt(ai.daily,    2) + ' kWh';
+
+  // Appliances
+  const grid = document.getElementById('applianceGrid');
+  for(const [, item] of Object.entries(appliances)){
+    const card = document.createElement('div');
+    card.className = 'appliance-card';
+    card.innerHTML = `
+      <div class="icon">${item.icon}</div>
+      <div class="count">${item.count}</div>
+      <div class="name">${item.label}</div>
+      <div class="desc">${item.unit}</div>
+    `;
+    grid.appendChild(card);
+  }
+
+  // Insight
+  document.getElementById('insightText').textContent = insight;
+})();
+</script>
+<script src="/js/solar-chatbot.js"></script>
+</body>
+</html>

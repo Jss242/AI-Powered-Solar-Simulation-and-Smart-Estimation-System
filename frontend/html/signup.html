@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Signup – AI Solar Tracking System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{min-height:100vh;font-family:Poppins,sans-serif;display:flex;align-items:center;justify-content:center;background:#111;}
+.bg{position:fixed;inset:0;background-image:url('../assets/images/bg-login.avif');background-size:cover;background-position:center;z-index:0;}
+.bg::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.42);}
+.card{position:relative;z-index:1;width:480px;max-width:95vw;background:rgba(55,50,40,.85);backdrop-filter:blur(16px);border-radius:14px;padding:38px 40px 32px;box-shadow:0 8px 36px rgba(0,0,0,.55);}
+.title{text-align:center;font-size:24px;font-weight:bold;color:#fff;margin-bottom:24px;}
+.field{margin-bottom:14px;}
+.field input{width:100%;padding:13px 16px;background:#f5f5f0;border-radius:8px;font-size:15px;color:#222;outline:none;}
+.btn{width:100%;padding:14px;background:#f5c400;color:#111;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;margin-bottom:12px;}
+.links{text-align:center;}
+.links a{color:#ccc;text-decoration:none;font-size:14px;}
+.links a span{color:#f5c400;font-weight:bold;}
+.msg{padding:10px;border-radius:8px;font-size:13px;margin-bottom:12px;display:none;text-align:center;}
+.msg.ok{background:#d4edda;color:#155724;}
+.msg.err{background:#f8d7da;color:#721c24;}
+.spin{width:14px;height:14px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;display:inline-block;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="card">
+  <div class="title">📝 Create Account</div>
+
+  <div class="msg" id="msg"></div>
+
+  <div class="field"><input type="text" id="first_name" placeholder="First Name" oninput="this.value=this.value.replace(/[^A-Za-z]/g,'')"></div>
+  <div class="field"><input type="text" id="last_name" placeholder="Last Name" oninput="this.value=this.value.replace(/[^A-Za-z]/g,'')"></div>
+  <div class="field"><input type="email" id="email" placeholder="Email"/></div>
+  <div class="field"><input type="password" id="password" placeholder="Password (min 6 chars)" oninput="validatePassword()"></div>
+  <div class="field"><input type="password" id="confirm" placeholder="Confirm Password" oninput="validatePassword()"></div>
+
+  <button class="btn" id="signupBtn" onclick="doSignup()">Create Account</button>
+
+  <div class="links">
+    Already have an account? <a href="login.html"><span>Login</span></a>
+  </div>
+</div>
+<script src="../js/login.js"></script>
+<script src="../js/settings.js"></script>
+</body>
+</html>

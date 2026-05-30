@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Settings – AI Solar Tracking System</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/style.css"/>
+<style>
+body{background:linear-gradient(135deg,#f9f3c8 0%,#e8f5c8 35%,#c8ecd8 65%,#a8dde0 100%);}
+.page-header{background:#fff;padding:16px 24px;border-bottom:1px solid #ddd;}
+.page-header h1{font-size:22px;font-weight:bold;color:#111;}
+.wrap{max-width:760px;margin:0 auto;padding:26px 18px 50px;}
+
+/* Section card */
+.sc{background:rgba(255,255,255,.85);border-radius:14px;padding:22px 24px;box-shadow:0 2px 12px rgba(0,0,0,.07);margin-bottom:18px;}
+.sc h3{font-size:16px;font-weight:bold;color:#111;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #f5c400;display:flex;align-items:center;gap:8px;}
+
+/* Profile fields */
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+@media(max-width:480px){.prow{grid-template-columns:1fr;}}
+.fg label{display:block;font-size:13px;font-weight:bold;color:#444;margin-bottom:5px;}
+.fg input{width:100%;padding:10px 12px;border:1.5px solid #ccc;border-radius:8px;font-size:14px;font-family:Arial,sans-serif;outline:none;}
+.fg input:focus{border-color:#f5c400;}
+.fg input:disabled{background:#f5f5f5;color:#888;cursor:not-allowed;}
+
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#f5c400,#ff8c00);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.15);}
+
+/* Toggle */
+.trow{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #f0f0f0;}
+.trow:last-child{border-bottom:none;}
+.ti .tl{font-size:14px;font-weight:500;color:#111;}
+.ti .td{font-size:12px;color:#888;margin-top:2px;}
+.tog{position:relative;width:44px;height:24px;flex-shrink:0;}
+.tog input{display:none;}
+.sli{position:absolute;inset:0;background:#ccc;border-radius:24px;cursor:pointer;transition:.3s;}
+.tog input:checked+.sli{background:#f5c400;}
+.sli::before{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;left:3px;transition:.3s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+.tog input:checked+.sli::before{transform:translateX(20px);}
+
+/* Theme */
+.theme-row{display:flex;gap:10px;flex-wrap:wrap;}
+.th{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:8px 12px;border-radius:10px;border:2px solid transparent;transition:.2s;font-size:12px;color:#555;}
+.th:hover,.th.active{border-color:#f5c400;color:#111;}
+.th.active{font-weight:bold;}
+.td-dot{width:32px;height:32px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.18);}
+
+/* Language */
+.lang-row{display:flex;gap:8px;flex-wrap:wrap;}
+.lb{padding:8px 18px;border-radius:8px;border:1.5px solid #ccc;background:#fff;color:#333;font-size:13px;font-family:Arial,sans-serif;cursor:pointer;transition:.2s;}
+.lb.active{background:#f5c400;border-color:#f5c400;color:#111;font-weight:bold;}
+
+/* Stats */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;}
+.stat-box{background:#f9f9f9;border-radius:10px;padding:14px;text-align:center;}
+.stat-box .sl{font-size:12px;color:#888;}
+.stat-box .sv{font-size:22px;font-weight:bold;color:#111;margin-top:3px;}
+
+/* Danger btns */
+.danger-row{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-danger{padding:12px 24px;background:#dc3545;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:bold;font-family:Arial,sans-serif;cursor:pointer;transition:background .2s;}
+.btn-danger:hover{background:#b02a37;}
+.btn-warn{padding:12px 24px;background:#fd7e14;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:bold;font-family:Arial,sans-serif;cursor:pointer;transition:background .2s;}
+.btn-warn:hover{background:#e96a00;}
+</style>
+</head>
+<body>
+<div class="page-header"><h1 data-i18n="settings.title">Settings</h1></div>
+<nav class="navbar">
+  <a href="dashboard.html" class="active" data-i18n="nav.home">🏠 Home</a>
+  <a href="simulation.html" data-i18n="nav.simulation">🔬 Simulation</a>
+  <a href="estimation.html" data-i18n="nav.estimation">💰 Estimation</a>
+  <a href="reports.html" data-i18n="nav.reports">📄 Reports</a>
+  <a href="energy.html" data-i18n="nav.energy">⚡ Energy</a>
+  <a href="settings.html" data-i18n="nav.settings">⚙️ Settings</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- Profile -->
+  <div class="sc">
+    <h3 data-i18n="settings.profile">👤 My Profile</h3>
+    <div class="avatar" id="avatarIcon">🌟</div>
+    <div class="prow">
+      <div class="fg"><label>Full Name</label><input type="text" id="pName" placeholder="Your name"/></div>
+      <div class="fg"><label>Email</label><input type="email" id="pEmail" placeholder="your@email.com" disabled/></div>
+    </div>
+    <div class="prow">
+      <div class="fg"><label>Location</label><input type="text" id="pLoc" placeholder="e.g. Bangalore, India"/></div>
+      <div class="fg"><label>Phone (optional)</label><input type="tel" id="pPhone" placeholder="+91 xxxxxxxxxx"/></div>
+    </div>
+    <button class="btn-yellow" onclick="saveProfile()" data-i18n="settings.saveProfile">💾 Save Profile</button>
+    <div class="msg" id="profMsg"></div>
+  </div>
+
+  <!-- Usage Stats -->
+  <div class="sc">
+    <h3 data-i18n="settings.activity">📊 Your Activity</h3>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="sl">Simulations Run</div><div class="sv" id="s_sim">0</div></div>
+      <div class="stat-box"><div class="sl">Estimations Done</div><div class="sv" id="s_est">0</div></div>
+      <div class="stat-box"><div class="sl">Reports Saved</div><div class="sv" id="s_rep">0</div></div>
+      <div class="stat-box"><div class="sl">Account Status</div><div class="sv" style="font-size:14px;color:#28a745">✓ Active</div></div>
+    </div>
+  </div>
+
+  <!-- Theme -->
+  <div class="sc">
+    <h3 data-i18n="settings.theme">🎨 Dashboard Theme</h3>
+    <div class="theme-row">
+      <div class="th active" onclick="setTheme('default',this)"><div class="td-dot" style="background:linear-gradient(135deg,#f9f3c8,#a8dde0)"></div>Default</div>
+      <div class="th" onclick="setTheme('blue',this)"><div class="td-dot" style="background:linear-gradient(135deg,#c5eaf5,#b8e0f0)"></div>Blue</div>
+      <div class="th" onclick="setTheme('purple',this)"><div class="td-dot" style="background:linear-gradient(135deg,#c8b8e8,#e0c8f0)"></div>Purple</div>
+      <div class="th" onclick="setTheme('green',this)"><div class="td-dot" style="background:linear-gradient(135deg,#c8ecd8,#90d0b0)"></div>Green</div>
+      <div class="th" onclick="setTheme('dark',this)"><div class="td-dot" style="background:linear-gradient(135deg,#222,#444)"></div>Dark</div>
+    </div>
+    <div class="msg" id="themeMsg" style="margin-top:10px"></div>
+  </div>
+
+  <!-- Language -->
+  <div class="sc">
+    <h3 data-i18n="settings.language">🌐 Language</h3>
+    <div class="lang-row">
+      <button class="lb active" data-lang="en" onclick="setLang(this)">🇬🇧 English</button>
+      <button class="lb" data-lang="hi" onclick="setLang(this)">🇮🇳 Hindi</button>
+      <button class="lb" data-lang="kn" onclick="setLang(this)">🗾 Kannada</button>
+    </div>
+    <p style="font-size:12px;color:#888;margin-top:10px">✅ Language preference saved locally</p>
+  </div>
+
+  <!-- Notifications -->
+  <div class="sc">
+    <h3 data-i18n="settings.notifications">🔔 Notifications</h3>
+    <p style="font-size:13px;color:#666;margin-bottom:14px;line-height:1.6;">Enable these toggles to get in-app alerts on the right pages. Simulation alerts appear after sim runs, subsidy updates show on dashboard/estimation screens, weekly summaries appear once a week, and price alerts trigger on energy planning.</p>
+    <div class="trow"><div class="ti"><div class="tl">Simulation Complete Alerts</div><div class="td">Notify when simulation finishes</div></div><label class="tog"><input type="checkbox" id="notifSimComplete" onchange="saveNotificationSettings()" checked/><span class="sli"></span></label></div>
+    <div class="trow"><div class="ti"><div class="tl">Subsidy Update Notifications</div><div class="td">Govt solar subsidy scheme updates</div></div><label class="tog"><input type="checkbox" id="notifSubsidyUpdate" onchange="saveNotificationSettings()" checked/><span class="sli"></span></label></div>
+    <div class="trow"><div class="ti"><div class="tl">Weekly Summary Email</div><div class="td">Get weekly performance digest</div></div><label class="tog"><input type="checkbox" id="notifWeeklySummary" onchange="saveNotificationSettings()"/><span class="sli"></span></label></div>
+    <div class="trow"><div class="ti"><div class="tl">Price Alerts</div><div class="td">Alert when solar panel prices change</div></div><label class="tog"><input type="checkbox" id="notifPriceAlerts" onchange="saveNotificationSettings()"/><span class="sli"></span></label></div>
+    <div class="msg" id="notifMsg" style="margin-top:10px"></div>
+  </div>
+
+  <!-- Privacy -->
+  <div class="sc">
+    <h3>🔒 Privacy & Security</h3>
+    <div class="trow"><div class="ti"><div class="tl">Save Simulation History</div><div class="td">Store results in local storage</div></div><label class="tog"><input type="checkbox" checked id="saveHistToggle" onchange="saveNotificationSettings()"/><span class="sli"></span></label></div>
+    <div class="trow"><div class="ti"><div class="tl">Analytics & Usage Data</div><div class="td">Help improve the system (local only)</div></div><label class="tog"><input type="checkbox" checked id="analyticsToggle" onchange="saveNotificationSettings()"/><span class="sli"></span></label></div>
+    <div style="margin-top:14px">
+      <button class="btn-warn" onclick="clearData()" data-i18n="settings.clearData">🗑 Clear All Saved Data</button>
+    </div>
+  </div>
+
+  <!-- About -->
+  <div class="sc">
+    <h3>ℹ️ About</h3>
+    <p style="font-size:14px;color:#444;line-height:1.7;margin-bottom:10px">
+      <strong>AI Solar Tracking System</strong> v1.0<br/>
+      A complete solar simulation and estimation platform built with HTML, CSS &amp; JavaScript.<br/>
+      All data stored locally. No server required.
+    </p>
+    <p style="font-size:13px;color:#888;">📧 Support: solar@aisystem.in &nbsp;|&nbsp; 🌐 docs.aisolar.in</p>
+  </div>
+
+  <!-- Danger Zone -->
+  <div class="sc" style="border:2px solid #dc3545">
+    <h3 style="color:#dc3545">⚠️ Account</h3>
+    <p style="font-size:13px;color:#666;margin-bottom:16px;">Log out of your account or clear all local data.</p>
+    <div class="danger-row">
+      <button class="btn-danger" onclick="doLogout()" data-i18n="settings.logout">🚪 Logout</button>
+      <button class="btn-warn" onclick="clearData()">🗑 Clear All Data</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/settings.js"></script>
+</body>
+</html>
